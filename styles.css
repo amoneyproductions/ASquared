@@ -459,7 +459,11 @@ ul { padding-left: 0; list-style: none; margin: 0; }
 
 /* ---- Selected project card ---- */
 .projects {
-  margin: 44px 0 34px;
+  margin: 0 0 34px;
+}
+
+.more-work {
+  margin: 44px 0 0;
   padding-top: 34px;
   border-top: 1px solid rgba(23, 20, 15, 0.1);
 }
