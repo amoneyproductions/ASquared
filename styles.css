@@ -1114,3 +1114,18 @@ input:focus, textarea:focus {
   .wordmark-sub { letter-spacing: 0.36em; padding-left: 0.36em; }
   .footer-inner { flex-direction: column; gap: 10px; align-items: flex-start; }
 }
+
+/* ---- Ideas band (links to ideas.html) ---- */
+.idea-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.idea-links a {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 20px 18px 22px; border-radius: 18px; text-decoration: none; color: inherit;
+  background: rgba(255, 255, 255, 0.46); border: 1px solid rgba(23, 20, 15, 0.1);
+  font-family: 'Bodoni Moda', Georgia, serif; font-size: 22px; line-height: 1.1;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.idea-links a span { font-family: 'Instrument Sans', sans-serif; font-size: 11px; letter-spacing: .16em; color: var(--sage, #5f6b58); }
+.idea-links a em { font-family: 'Instrument Sans', sans-serif; font-style: normal; font-size: 13px; color: #6f685d; }
+.idea-links a:hover { background: var(--sage-soft, #e4e9dc); border-color: var(--sage-line, rgba(95,107,88,.34)); transform: translateY(-3px); }
+@media (max-width: 860px) { .idea-links { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .idea-links { grid-template-columns: 1fr; } }
