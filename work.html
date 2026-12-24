@@ -166,10 +166,12 @@
 
   <div class="box" id="box" role="dialog" aria-modal="true" aria-labelledby="boxName">
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <button class="nav-btn prev" type="button" aria-label="Previous">&larr;</button>
+    <button class="nav-btn next" type="button" aria-label="Next">&rarr;</button>
     <figure>
       <img id="boxImg" alt="" />
       <video id="boxVid" controls playsinline hidden></video>
-      <figcaption><div><div class="big h3" id="boxName"></div><div id="boxKind" style="color:rgba(255,255,255,.7)"></div><p class="note" id="boxNote" hidden></p></div></figcaption>
+      <figcaption><div><div class="big h3" id="boxName"></div><div id="boxKind" style="color:rgba(255,255,255,.7)"></div><p class="note" id="boxNote" hidden></p></div><span class="pos" id="boxPos"></span></figcaption>
     </figure>
   </div>
 
@@ -222,7 +224,7 @@
       paper.style.height = (rp * 230) + 'px';
       paper.style.top = (41 - rp * 220) + 'px';
       document.getElementById('deskBtn').tabIndex = p > .97 ? 0 : -1;
-      if (!reduce) { if (f > 3.4 && f < 4.8) vid.play().catch(() => {}); else vid.pause(); }
+      if (!reduce && !document.body.classList.contains('locked')) { if (f > 3.4 && f < 4.8) vid.play().catch(() => {}); else vid.pause(); }
     }
     function onScroll() {
       const r = desk.getBoundingClientRect();
@@ -238,13 +240,13 @@
 
     // ---------- Everything grid + lightbox ----------
     const WORK = [
-      { img: 'assets/sw-final-side.jpg', video: 'assets/video/sweet-wheels-open.mp4', name: 'Sweet Wheels', kind: 'Logo, truck, launch video' },
+      { img: 'assets/sw-final-side.jpg', video: 'assets/video/sweet-wheels-open.mp4', name: 'Sweet Wheels', kind: 'Logo, truck, launch video', more: ['assets/sw-final-side.jpg','assets/sw-logo.jpg','assets/sw-final-owner.jpg','assets/sw-final-rear.jpg','assets/sw-palette.jpg'] },
       { img: 'assets/ring/foil-rainbow.jpg', name: 'Kai Lenny', kind: 'Action photos' },
-      { img: 'assets/hk-product2.jpg', name: 'Hokena Swim', kind: 'Product and event photos' },
+      { img: 'assets/hk-product2.jpg', name: 'Hokena Swim', kind: 'Product and event photos', more: ['assets/hk-product.jpg','assets/hk-booth.jpg','assets/hk-rack.jpg','assets/hk-event.jpg','assets/hk-sign.jpg','assets/ideas/tri-front.jpg','assets/ideas/tri-back.jpg'] },
       { img: 'assets/ring/skate-ink.jpg', video: 'assets/video/skate-zine.mp4', name: 'Street Tape 01', kind: 'Animated skate edit' },
-      { img: 'assets/shoot/jen04829.jpg', name: 'Golden hour', kind: 'Lifestyle photos' },
+      { img: 'assets/shoot/jen04829.jpg', name: 'Golden hour', kind: 'Lifestyle shoot', more: ['assets/shoot/jen04837.jpg','assets/shoot/jen04938.jpg','assets/shoot/jen04963.jpg','assets/shoot/jen04692-2.jpg'] },
       { img: 'assets/ring/wreck-drone.jpg', video: 'assets/video/wreck-drone.mp4', name: 'The wreck', kind: 'Drone video' },
-      { img: 'assets/ring/ob-skater.jpg', name: 'Ocean Beach', kind: 'Street photos' },
+      { img: 'assets/ring/ob-skater.jpg', name: 'Ocean Beach', kind: 'Street photos', more: ['assets/ring/ob-friends.jpg','assets/ring/ob-bike.jpg','assets/ideas/ob-dogs.jpg','assets/ideas/ob-grill.jpg','assets/ideas/ob-street.jpg','assets/ideas/ob-scooter.jpg'] },
       { img: 'assets/ring/skate-dna.jpg', video: 'assets/video/skate-dna.mp4', name: 'Skate DNA', kind: 'Spec campaign', spec: true, note: 'Spec work: our own campaign idea for Vans. Not made for or approved by Vans.' },
       { img: 'assets/ring/gallery.jpg', name: 'Gallery install', kind: 'Art documentation' },
       { img: 'assets/ring/shark-dive.jpg', video: 'assets/video/shark-dive.mp4', name: 'Shark dive', kind: 'Underwater video' },
@@ -260,19 +262,46 @@
       f.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); });
       grid.appendChild(f);
     });
+    // flatten every item into one gallery: video first, then its extra photos
+    const SLIDES = [];
+    WORK.forEach((w, i) => {
+      w.start = SLIDES.length;
+      SLIDES.push({ item: i, img: w.img, video: w.video });
+      (w.more || []).filter(m => m !== w.img || w.video).forEach(m => SLIDES.push({ item: i, img: m }));
+    });
     const box = document.getElementById('box'), bi = document.getElementById('boxImg'), bv = document.getElementById('boxVid');
-    function open(i) {
-      const w = WORK[i];
-      if (w.video) { bi.hidden = true; bv.hidden = false; bv.poster = w.img; bv.src = w.video; bv.play().catch(() => {}); }
-      else { bv.hidden = true; bv.pause(); bv.removeAttribute('src'); bi.hidden = false; bi.src = w.img; bi.alt = `${w.name}, ${w.kind}`; }
+    let cur = 0;
+    function show(k) {
+      cur = (k + SLIDES.length) % SLIDES.length;
+      const sl = SLIDES[cur], w = WORK[sl.item];
+      bv.pause();
+      if (sl.video) { bi.hidden = true; bv.hidden = false; bv.poster = sl.img; bv.src = sl.video; bv.play().catch(() => {}); }
+      else { bv.hidden = true; bv.removeAttribute('src'); bv.load(); bi.hidden = false; bi.src = sl.img; bi.alt = `${w.name}, ${w.kind}`; }
       document.getElementById('boxName').textContent = w.name;
       document.getElementById('boxKind').textContent = w.kind;
       const n = document.getElementById('boxNote'); n.hidden = !w.note; n.textContent = w.note || '';
+      const set = SLIDES.filter(x => x.item === sl.item);
+      document.getElementById('boxPos').textContent = set.length > 1 ? `${set.indexOf(sl) + 1} / ${set.length}` : '';
+    }
+    function open(i) {
+      document.querySelectorAll('video').forEach(v => { if (v !== bv) v.pause(); });
+      document.body.classList.add('locked');
+      show(WORK[i].start);
       box.classList.add('open'); box.querySelector('.x').focus();
     }
-    function close() { box.classList.remove('open'); bv.pause(); }
+    function close() { box.classList.remove('open'); bv.pause(); bv.removeAttribute('src'); bv.load(); document.body.classList.remove('locked'); }
+    box.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+    box.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
     box.addEventListener('click', e => { if (e.target === box || e.target.hasAttribute('data-close')) close(); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    let tx = null;
+    box.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+    addEventListener('keydown', e => {
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
   </script>
 </body>
 </html>

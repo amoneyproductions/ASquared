@@ -21,6 +21,7 @@
 html, body { margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img, video { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 
@@ -76,6 +77,12 @@ section { position: relative; }
 .box figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; align-items: end; flex-wrap: wrap; }
 .box .x { position: absolute; top: 16px; right: 20px; background: none; border: 0; color: var(--white); font-size: 34px; line-height: 1; }
 .box .note { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.65); max-width: 52ch; }
+.box .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 26px; line-height: 1; }
+.box .nav-btn:hover { background: rgba(255,255,255,.24); }
+.box .prev { left: 14px; } .box .next { right: 14px; }
+.box .pos { font-size: 14px; color: rgba(255,255,255,.6); }
+body.locked { overflow: hidden; }
+@media (max-width: 720px) { .box .nav-btn { top: auto; bottom: 18px; transform: none; } }
 
 @media (max-width: 720px) {
   .hdr nav .hide-sm { display: none; }
