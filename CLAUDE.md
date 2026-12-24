@@ -9,7 +9,7 @@ Owners: Ava Cumello and Amy. Both push to `main`.
 
 ## Files
 - `index.html`: homepage (hero, offer, work, project modals, about, contact) plus the inline script for the slider, project modals, and rotating capability line.
-- `sports.html`: A² Sports page.
+- `work.html`: Work page (spinning ring, grid view, order receipt). Items live in the WORK array, services in SERVICES.
 - `why-we-win.html`: Why A² page.
 - `styles.css`: all shared styling. Color tokens live in `:root` (cream, sage, maroon, glass).
 - `work-images.css`: small overrides for work images.
