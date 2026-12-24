@@ -1,27 +1,31 @@
-# A² website (amoneyproductions/ASquared)
+# A² Studios website (amoneyproductions/ASquared)
 
 Live: https://a2squared.netlify.app
-Owners: Ava Cumello and Amy. Both push to `main`.
+Owners: Ava Cumello and Amy. Both push to `main`. Netlify deploys every push to `main`.
 
 ## How it works
-- Plain static HTML and CSS. No build step, no framework, no package.json.
-- Netlify deploys automatically on every push to `main`. If it is not on GitHub, it is not live.
+Plain static HTML, CSS and vanilla JS. No build step, no framework.
 
-## Files
-- `index.html`: homepage (hero, offer, work, project modals, about, contact) plus the inline script for the slider, project modals, and rotating capability line.
-- `work.html`: Work page (spinning ring, grid view, order receipt). Items live in the WORK array, services in SERVICES.
-- `why-we-win.html`: Why A² page.
-- `styles.css`: all shared styling. Color tokens live in `:root` (cream, sage, maroon, glass).
-- `work-images.css`: small overrides for work images.
-- `assets/`: images and video. Sweet Wheels files start with `sw-`, Hokena Swim with `hk-`.
+## Pages
+- `index.html`: homepage. Opens on the "One shoot" scroll scene (one beach photo breaks into a post, story, flyer, website, email and billboard, then a sample order receipt drops in). Then real work, the four Ideas tiles, three ways to work with us, results, footer.
+- `work.html`: opens on the "Studio desk" scroll scene (camera glides across a worktable of our prints, laptop, contact sheet, phone and receipt printer). Then the full grid of work with a lightbox (videos play with sound) and the Sweet Wheels and Hokena case studies.
+- `ideas.html`: working samples for clothing, beauty, cafe, surf and skate. The mock websites inside the browser frames use their own client fonts on purpose.
+- `order.html`: the only contact flow. Pick services, print a receipt from the top of the screen. Set `EMAIL` in its script to turn on "Send to A²".
 
-## Conventions
-- Fonts: Bodoni Moda (headlines), Newsreader (body), Instrument Sans (labels and UI).
-- New case studies: add a `.project-card` button with `data-project="key"` in the work section and a matching `<div class="modal" data-modal="key">`. The script picks it up automatically.
-- Copy: plain language, no agency jargon, never use em dashes.
-- Keep the nav the same on every page when adding a page.
+## Design system (site.css)
+- Fonts are self-hosted in `assets/fonts`: Archivo (wide, 900, uppercase) for display, Hanken Grotesk for body.
+- Colors: ink #121110, paper #f5f4f0, dark #0e0d0c, maroon #8a2e42 (buttons, stats), sage #5f6b58 (small accents).
+- Square buttons, no rounded cards, no cream backgrounds, no serif headlines, no monospace labels.
+- Photos and video carry the color. Keep the UI quiet.
 
-## Workflow
-1. `git pull` before starting (Ava and Amy both push here).
-2. Make the change, open the file in a browser to check it.
-3. Commit with a short message, then push (`git push` or Push origin in GitHub Desktop).
+## Rules
+- Copy: plain words, no em dashes, never start a sentence with "Because".
+- Spec work is labeled "Spec: our idea, not made for or approved by [brand]".
+- Never invent stats, testimonials or client logos. The Sweet Wheels $35K+ figure always keeps its scope note.
+- No Ken Burns or slow zoom-ins. Respect prefers-reduced-motion.
+- Before pushing: check desktop (1440) and phone (390) for sideways scroll and console errors.
+
+## Still to do
+- Real contact email (order.html `EMAIL`) and Instagram handle.
+- Prices for Plan, Build, Monthly (currently "Quoted after a call").
+- Higgsfield: photoreal desk and one-shoot scenes, Street Tape 01 retouch. See Documents/Claude outputs/A2-site-v3-prompt.md.

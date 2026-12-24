@@ -7,16 +7,17 @@
   <meta name="description" content="What A² Studios would make for your business: the website, the photos, the posts and the plan. Working samples for clothing, beauty, cafes and surf and skate brands." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
   <style>
     :root {
       --egg: #f6f1e6; --paper: #fffdf8; --ink: #17140f; --muted: #6f685d;
       --line: rgba(23,20,15,.12); --sage: #5f6b58; --maroon: #8a2e42;
-      --display: 'Bodoni Moda', Georgia, serif; --ui: 'Instrument Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --mock-serif: 'Bodoni Moda', Georgia, serif; --ui: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'Hanken Grotesk', system-ui, sans-serif; --egg: #f5f4f0;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
-    body { background: var(--egg); color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.5; overflow-x: hidden; }
+    body { background: var(--egg); color: var(--ink); font-family: var(--ui); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
     a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
     img, video { display: block; max-width: 100%; }
@@ -30,14 +31,14 @@
     .top .cta { background: var(--maroon); color: var(--paper); padding: 9px 16px; border-radius: 999px; }
 
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-    .intro { padding: 44px 0 10px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: end; }
-    .intro h1 { font-family: var(--display); font-weight: 400; font-size: clamp(42px, 7vw, 92px); line-height: .95; margin: 0; }
-    .intro h1 em { color: var(--maroon); }
+    .intro { padding: 130px 0 10px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: end; }
+    .intro h1 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; font-size: clamp(40px, 5.8vw, 88px); line-height: .9; margin: 0; }
+    .intro h1 em { color: var(--maroon); font-style: normal; }
     .intro p { color: var(--muted); max-width: 40ch; margin: 0; }
 
-    .tabs { position: sticky; top: 69px; z-index: 15; background: var(--egg); border-bottom: 1px solid var(--line); margin-top: 28px; }
+    .tabs { position: sticky; top: 74px; z-index: 15; background: var(--egg); border-bottom: 1px solid var(--line); margin-top: 28px; }
     .tabs .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
-    .tabs button { flex: none; border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 9px 18px; font-size: 13px; }
+    .tabs button { flex: none; border: 0; box-shadow: inset 0 0 0 2px var(--ink); background: transparent; border-radius: 0; padding: 10px 18px; font-size: 15px; font-weight: 600; }
     .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
     .tabs button span { font-family: var(--mono); font-size: 11px; opacity: .6; margin-right: 6px; }
 
@@ -46,17 +47,17 @@
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
     .split { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
-    .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--sage); margin: 0 0 14px; }
-    .panel h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.4vw, 58px); line-height: 1; margin: 0 0 18px; }
-    .panel h2 em { color: var(--maroon); }
+    .eyebrow { font-size: 15px; font-weight: 700; color: var(--sage); margin: 0 0 14px; }
+    .panel h2 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; font-size: clamp(32px, 4vw, 56px); line-height: .92; margin: 0 0 18px; }
+    .panel h2 em { color: var(--maroon); font-style: normal; }
     .lede { color: var(--muted); max-width: 42ch; margin: 0 0 24px; }
     .gets { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--ink); }
     .gets li { display: grid; grid-template-columns: 34px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .gets li span { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; }
     .btns { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 13px 20px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--ink); }
-    .btn.dark { background: var(--ink); color: var(--paper); }
-    .flag { display: inline-block; font-family: var(--mono); font-size: 11px; color: var(--maroon); border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; margin-bottom: 16px; }
+    .btn { display: inline-block; text-decoration: none; border-radius: 0; padding: 15px 22px; font-size: 16px; font-weight: 700; border: 0; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); background: transparent; }
+    .btn.dark { background: var(--ink); color: #fff; }
+    .flag { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--maroon); padding: 3px 10px; margin-bottom: 16px; }
     .fine { font-size: 12px; color: var(--muted); margin-top: 16px; max-width: 44ch; }
 
     /* Browser frame */
@@ -66,13 +67,13 @@
     .dots i { width: 10px; height: 10px; border-radius: 50%; background: #d8cfbf; display: block; }
     .url { flex: 1; font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--paper); border-radius: 6px; padding: 5px 10px; text-align: center; }
     .site-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-    .site-bar b { font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; }
+    .site-bar b { font-family: var(--mock-serif); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; }
     .bag { font-family: var(--mono); font-size: 11px; letter-spacing: 0; border: 1px solid var(--ink); border-radius: 999px; padding: 3px 10px; transition: background .2s, color .2s; }
     .bag.bump { background: var(--ink); color: var(--paper); }
 
     /* Clothing rail */
     .shop { background: linear-gradient(#fffdf8, #f1ebde); padding: 6px 0 26px; }
-    .shop h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 4px 22px 0; }
+    .shop h3 { font-family: var(--mock-serif); font-weight: 400; font-size: 30px; margin: 4px 22px 0; }
     .shop .sub { margin: 0 22px; font-size: 12px; color: var(--muted); }
     .rail-wrap { position: relative; padding: 34px 18px 0; }
     .rail { height: 8px; border-radius: 4px; margin: 0 6px; background: linear-gradient(#f9f9f9, #9c9c9c 45%, #e6e6e6 55%, #7a7a7a); box-shadow: 0 3px 6px rgba(0,0,0,.18); }
@@ -97,12 +98,12 @@
     .tube { width: 92px; height: 300px; position: relative; transform-style: preserve-3d; transition: transform .25s ease-out; }
     .tube .cap { position: absolute; top: 0; left: 6px; right: 6px; height: 92px; border-radius: 16px 16px 6px 6px; background: linear-gradient(90deg, #d9d3cb, #fbf8f4 35%, #cfc8be 70%, #ece7e0); box-shadow: inset 0 -3px 0 rgba(0,0,0,.08); }
     .tube .body { position: absolute; top: 88px; left: 0; right: 0; bottom: 0; border-radius: 10px 10px 40px 40px / 10px 10px 22px 22px; background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 70%, #000) 0%, var(--shade) 18%, color-mix(in srgb, var(--shade) 55%, #fff) 38%, var(--shade) 60%, color-mix(in srgb, var(--shade) 75%, #000) 100%); transition: background .6s; box-shadow: 0 30px 40px -24px rgba(60,30,30,.55); }
-    .tube .body::after { content: "salt gloss"; position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%) rotate(-90deg); transform-origin: center; font-family: var(--display); font-style: italic; color: rgba(255,255,255,.85); font-size: 22px; white-space: nowrap; }
+    .tube .body::after { content: "salt gloss"; position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%) rotate(-90deg); transform-origin: center; font-family: var(--mock-serif); font-style: italic; color: rgba(255,255,255,.85); font-size: 22px; white-space: nowrap; }
     .tube .shine { position: absolute; top: 100px; left: 22px; width: 10px; bottom: 30px; border-radius: 10px; background: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,0)); filter: blur(1px); }
     .shadow { width: 120px; height: 18px; border-radius: 50%; background: radial-gradient(rgba(60,30,30,.28), transparent 70%); margin-top: -6px; }
     .beauty .copy { padding: 36px 28px 30px 0; display: flex; flex-direction: column; justify-content: center; }
     .beauty .copy small { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; }
-    .beauty .copy h3 { font-family: var(--display); font-weight: 400; font-size: 42px; line-height: 1; margin: 8px 0 6px; }
+    .beauty .copy h3 { font-family: var(--mock-serif); font-weight: 400; font-size: 42px; line-height: 1; margin: 8px 0 6px; }
     .beauty .copy p { margin: 0 0 18px; color: #5d524c; font-size: 14px; }
     .swatches { display: flex; gap: 10px; margin-bottom: 18px; }
     .swatches button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--line); background: var(--c); padding: 0; transition: transform .2s; }
@@ -116,7 +117,7 @@
     .cafe .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(20,14,8,.78)); }
     .cafe .hero > * { position: relative; }
     .cafe .hero small { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; opacity: .85; }
-    .cafe .hero h3 { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; margin: 6px 0 6px; }
+    .cafe .hero h3 { font-family: var(--mock-serif); font-weight: 400; font-size: 40px; line-height: 1; margin: 6px 0 6px; }
     .cafe .hero p { margin: 0; font-size: 13px; opacity: .9; }
     .menu-col { padding: 18px 20px; display: flex; flex-direction: column; }
     .menu-col h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
@@ -141,8 +142,8 @@
 
     /* Deliverables row */
     .gives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
-    .give { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-    .give .label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .give { background: #fff; border: 0; border-radius: 0; padding: 20px; }
+    .give .label { font-size: 14px; font-weight: 700; color: var(--sage); margin-bottom: 12px; display: flex; justify-content: space-between; }
     .give .label i { font-style: normal; font-family: var(--mono); color: var(--muted); letter-spacing: 0; }
     .phone { width: 190px; margin: 0 auto; border-radius: 26px; border: 7px solid var(--ink); overflow: hidden; background: #fff; }
     .phone .ph-top { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 11px; font-weight: 600; }
@@ -160,8 +161,8 @@
     .mail .subj:last-child { border-bottom: 0; }
 
     .closer { border-top: 1px solid var(--line); margin-top: 30px; padding: 60px 0 100px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; }
-    .closer h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1; margin: 0; }
-    .closer h2 em { color: var(--maroon); }
+    .closer h2 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; font-size: clamp(34px, 4.6vw, 64px); line-height: .92; margin: 0; }
+    .closer h2 em { color: var(--maroon); font-style: normal; }
     .closer p { color: var(--muted); margin: 0 0 18px; }
 
     @media (max-width: 900px) {
@@ -185,14 +186,12 @@
 </head>
 <body>
 
-  <header class="top">
-    <a href="index.html" class="mark">A²<span>Studios</span></a>
+  <header class="hdr solid" id="hdr">
+    <a class="logo" href="index.html">A²</a>
     <nav>
-      <a href="index.html#offer">What we offer</a>
       <a href="work.html">Work</a>
       <a href="ideas.html" aria-current="page">Ideas</a>
-      <a href="why-we-win.html">Why A²</a>
-      <a href="work.html#order" class="cta">Get in touch</a>
+      <a class="btn" href="order.html">Build your order</a>
     </nav>
   </header>
 
@@ -226,7 +225,7 @@
             <li><span>04</span>Your marketing plan: what drops when, and who it's for</li>
           </ul>
           <div class="btns">
-            <a class="btn dark" href="work.html#order">Build your order</a>
+            <a class="btn dark" href="order.html">Build your order</a>
             <a class="btn" href="index.html#work">See the real Hokena project</a>
           </div>
           <p class="fine">Shop concept built with photos from our real Hokena Swim shoot. Hover or tap a suit to turn it around.</p>
@@ -287,7 +286,7 @@
             <li><span>03</span>Posts and a creator kit for launch week</li>
             <li><span>04</span>Your marketing plan: launch, restock, repeat</li>
           </ul>
-          <div class="btns"><a class="btn dark" href="work.html#order">Build your order</a></div>
+          <div class="btns"><a class="btn dark" href="order.html">Build your order</a></div>
           <p class="fine">Spec concept with a made-up brand, the kind of idea we'd bring to clean beauty brands like Rhode. Not made for or approved by Rhode.</p>
         </div>
 
@@ -315,7 +314,7 @@
       <div class="gives">
         <div class="give">
           <div class="label">The post <i>Launch day</i></div>
-          <div class="phone"><div class="ph-top"><i></i>saltgloss</div><div id="postSwatch" style="aspect-ratio:4/5;display:grid;place-items:center;background:#e9c2bb;font-family:var(--display);font-style:italic;font-size:28px;color:#fff;transition:background .6s">Windansea</div><p><b>saltgloss</b> Five shades. Five beaches. Which one are you?</p></div>
+          <div class="phone"><div class="ph-top"><i></i>saltgloss</div><div id="postSwatch" style="aspect-ratio:4/5;display:grid;place-items:center;background:#e9c2bb;font-family:var(--mock-serif);font-style:italic;font-size:28px;color:#fff;transition:background .6s">Windansea</div><p><b>saltgloss</b> Five shades. Five beaches. Which one are you?</p></div>
         </div>
         <div class="give">
           <div class="label">The plan <i>Launch month</i></div>
@@ -351,7 +350,7 @@
             <li><span>03</span>Flyers and signs that match the site</li>
             <li><span>04</span>Your marketing plan: slow days, events, regulars</li>
           </ul>
-          <div class="btns"><a class="btn dark" href="work.html#order">Build your order</a></div>
+          <div class="btns"><a class="btn dark" href="order.html">Build your order</a></div>
           <p class="fine">Concept with a made-up cart, shot on Newport Ave in Ocean Beach. Tap the drinks to build an order.</p>
         </div>
 
@@ -390,7 +389,7 @@
           <div class="label">The flyer <i>On the cart</i></div>
           <div style="background:var(--ink);color:var(--paper);border-radius:8px;padding:22px 18px;text-align:center">
             <div style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.7">SCAN TO ORDER AHEAD</div>
-            <div style="font-family:var(--display);font-size:34px;line-height:1;margin:10px 0">Skip the line.<br><em style="color:#e3b7c0">Catch the set.</em></div>
+            <div style="font-family:var(--mock-serif);font-size:34px;line-height:1;margin:10px 0">Skip the line.<br><em style="color:#e3b7c0">Catch the set.</em></div>
             <div style="width:74px;height:74px;margin:12px auto 6px;background:repeating-conic-gradient(var(--paper) 0 25%, var(--ink) 0 50%) 0 0/12px 12px;border:5px solid var(--paper)"></div>
             <div style="font-family:var(--mono);font-size:11px;opacity:.7">LOW TIDE COFFEE · OB</div>
           </div>
@@ -412,7 +411,7 @@
             <li><span>03</span>A drop page and a month of posts</li>
             <li><span>04</span>Your marketing plan: which riders, which spots, when</li>
           </ul>
-          <div class="btns"><a class="btn dark" href="work.html#order">Build your order</a><a class="btn" href="work.html">More on the Work page</a></div>
+          <div class="btns"><a class="btn dark" href="order.html">Build your order</a><a class="btn" href="work.html">More on the Work page</a></div>
           <p class="fine">Spec work: our own idea, not made for or approved by Vans. Shot and edited by us.</p>
         </div>
 
@@ -459,10 +458,19 @@
       <h2>Don't see your business? <em>We'll make one for you.</em></h2>
       <div>
         <p>Tell us what you sell. We'll come back with a sample like these and a plan for your first month.</p>
-        <div class="btns"><a class="btn dark" href="work.html#order">Build your order</a><a class="btn" href="work.html">See our work</a></div>
+        <div class="btns"><a class="btn dark" href="order.html">Build your order</a><a class="btn" href="work.html">See our work</a></div>
       </div>
     </section>
   </main>
+
+  <footer class="ftr">
+    <h2 class="big">Your shop<br>is next.</h2>
+    <div class="row">
+      <p class="lede" style="color:rgba(255,255,255,.75)">Tell us what you sell. We'll come back with a plan for your first month.</p>
+      <a class="btn light arrow" href="order.html">Build your order</a>
+    </div>
+    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="order.html">Order</a></span></small>
+  </footer>
 
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

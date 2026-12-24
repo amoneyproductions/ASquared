@@ -4,533 +4,275 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work · A² Studios</title>
-  <meta name="description" content="Photos, video, design and print by A² Studios, San Diego." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="Photos, video, websites and brands by A² Studios in San Diego. Sweet Wheels, Hokena Swim, Kai Lenny, Street Tape 01 and more." />
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css" />
   <style>
-    :root {
-      --egg: #f6f1e6;
-      --paper: #fffdf8;
-      --ink: #17140f;
-      --muted: #6f685d;
-      --line: rgba(23, 20, 15, 0.12);
-      --sage: #5f6b58;
-      --maroon: #8a2e42;
-      --display: 'Bodoni Moda', Georgia, serif;
-      --ui: 'Instrument Sans', system-ui, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, monospace;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body {
-      background: var(--egg);
-      color: var(--ink);
-      font-family: var(--ui);
-      font-size: 15px;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-    a { color: inherit; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    /* ---------- Desk scene ---------- */
+    #desk { height: 520vh; background: #2a1f17; color: var(--white); }
+    .view { position: absolute; inset: 0; overflow: hidden; }
+    .table { position: absolute; left: 0; top: 0; width: 2600px; height: 1700px; transform-origin: 0 0; will-change: transform;
+      background:
+        radial-gradient(120% 80% at 18% 10%, rgba(255,214,160,.36), rgba(255,214,160,0) 55%),
+        radial-gradient(100% 100% at 85% 95%, rgba(0,0,0,.35), rgba(0,0,0,0) 60%),
+        repeating-linear-gradient(92deg, rgba(90,58,34,0) 0 18px, rgba(90,58,34,.10) 18px 19px, rgba(90,58,34,0) 19px 46px, rgba(60,36,20,.12) 46px 48px),
+        repeating-linear-gradient(91deg, #b98a5e 0 140px, #b0815a 140px 260px, #c19468 260px 420px, #ad7d55 420px 520px); }
+    .grain { position: absolute; inset: 0; opacity: .28; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .o { position: absolute; filter: drop-shadow(18px 26px 18px rgba(30,15,5,.45)) drop-shadow(4px 6px 3px rgba(30,15,5,.35)); }
+    .print { background: #fbfaf6; padding: 14px 14px 46px; }
+    .print img { width: 100%; height: 100%; object-fit: cover; }
+    .print span { position: absolute; left: 16px; bottom: 13px; font-weight: 600; font-size: 17px; color: #333; }
+    .laptop { width: 820px; }
+    .lid { background: #1d1d1f; border-radius: 22px 22px 6px 6px; padding: 24px 24px 28px; }
+    .lid img { width: 100%; border-radius: 4px; }
+    .base { height: 340px; margin-top: 6px; border-radius: 6px 6px 26px 26px; background: linear-gradient(#c9cbcf, #b6b8bd); position: relative; }
+    .keys { position: absolute; left: 70px; right: 70px; top: 28px; height: 180px; border-radius: 8px; background-color: #2b2b2e; background-image: repeating-linear-gradient(90deg, #3a3a3e 0 54px, #2b2b2e 54px 58px), repeating-linear-gradient(0deg, #3a3a3e 0 40px, #2b2b2e 40px 44px); background-blend-mode: darken; }
+    .pad { position: absolute; left: 270px; right: 270px; top: 228px; height: 96px; border-radius: 12px; background: #bfc1c6; }
+    .dphone { width: 300px; height: 620px; border-radius: 52px; background: #111; padding: 14px; }
+    .dphone video, .dphone img { width: 100%; height: 100%; object-fit: cover; border-radius: 40px; }
+    .cup { width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, #3b2416 0 36%, #5b3a24 37% 40%, #f4efe6 41% 52%, #e8e1d4 53% 60%, #fff 61%); }
+    .cup::after { content: ""; position: absolute; right: -60px; top: 95px; width: 80px; height: 60px; border-radius: 0 40px 40px 0; border: 16px solid #f4efe6; border-left: 0; }
+    .sheet { width: 640px; height: 820px; background: #f6f4ee; padding: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: start; }
+    .sheet img { width: 100%; height: 150px; object-fit: cover; }
+    .sheet h6 { grid-column: 1 / -1; margin: 0 0 6px; font-family: var(--display); font-stretch: 110%; font-weight: 800; font-size: 22px; color: #222; }
+    .printer { width: 420px; height: 240px; border-radius: 26px; background: linear-gradient(#f2f1ee, #d9d7d2); }
+    .printer::before { content: ""; position: absolute; left: 40px; right: 40px; top: 34px; height: 14px; border-radius: 8px; background: #222; }
+    .paper { position: absolute; left: 58px; width: 304px; top: 41px; height: 0; background: #fff; color: #222; padding: 0 20px; overflow: hidden; font-size: 17px; line-height: 1.5; }
+    .paper b { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; margin: 18px 0 6px; }
+    .paper .r { display: flex; justify-content: space-between; border-bottom: 1px dashed #bbb; padding: 5px 0; }
+    .sand { position: absolute; inset: 0; pointer-events: none; opacity: .55; background: radial-gradient(#e6cf9c 1px, transparent 1.6px) 0 0 / 23px 29px, radial-gradient(#d9bd84 1px, transparent 1.5px) 7px 11px / 31px 37px; -webkit-mask: radial-gradient(40% 30% at 92% 12%, #000, transparent 70%); mask: radial-gradient(40% 30% at 92% 12%, #000, transparent 70%); }
+    .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(20deg, rgba(20,10,4,.74) 0%, rgba(20,10,4,.35) 34%, rgba(20,10,4,0) 58%), linear-gradient(180deg, rgba(20,10,4,.4), rgba(20,10,4,0) 16%); }
+    .dcap { position: absolute; left: var(--pad); bottom: clamp(30px, 6vh, 56px); max-width: 560px; opacity: 0; }
+    .dcap .big { font-size: clamp(40px, 5.4vw, 72px); text-shadow: 0 4px 30px rgba(0,0,0,.4); }
+    .dcap p { margin: 12px 0 0; font-size: clamp(16px, 1.4vw, 19px); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+    .dcap .btn { margin-top: 18px; }
+    .count { position: absolute; right: var(--pad); bottom: clamp(30px, 6vh, 56px); font-weight: 700; font-size: 14px; opacity: .8; }
 
-    /* Header */
-    .top {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 28px;
-      background: rgba(246, 241, 230, 0.86);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .mark { font-family: var(--display); font-size: 24px; text-decoration: none; }
-    .mark span { font-family: var(--ui); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; margin-left: 8px; color: var(--muted); }
-    .top nav { display: flex; gap: 22px; align-items: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-    .top nav a { text-decoration: none; }
-    .top nav a[aria-current] { border-bottom: 1px solid var(--ink); }
-    .top .cta { background: var(--maroon); color: var(--paper); padding: 9px 16px; border-radius: 999px; }
+    /* ---------- Everything grid ---------- */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gi { position: relative; margin: 0; cursor: pointer; }
+    .gi .ph { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #ddd; }
+    .gi img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .gi:hover img { transform: scale(1.03); }
+    .gi figcaption { padding-top: 10px; }
+    .gi b { display: block; font-size: 17px; }
+    .gi span { color: var(--muted); font-size: 14px; }
+    .spec { position: absolute; top: 12px; right: 12px; background: var(--maroon); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; }
 
-    /* Intro */
-    .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 36px 28px 0; max-width: 1240px; margin: 0 auto; }
-    .intro h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 88px); line-height: .95; margin: 0; letter-spacing: -0.01em; }
-    .intro h1 em { color: var(--maroon); }
-    .intro p { max-width: 34ch; color: var(--muted); margin: 0 0 8px; }
+    /* ---------- Case studies ---------- */
+    .case { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: start; padding-top: clamp(60px, 8vw, 110px); border-top: 2px solid var(--ink); margin-top: clamp(60px, 8vw, 110px); }
+    .case .meta { display: grid; gap: 4px; margin: 20px 0 28px; font-size: 15px; }
+    .case .meta b { display: inline-block; width: 70px; color: var(--muted); font-weight: 600; }
+    .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 22px; }
+    .nums div { background: var(--paper); padding: 18px; }
+    .nums strong { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 3.6vw, 52px); line-height: .9; color: var(--maroon); }
+    .nums span { font-size: 14px; color: #3d3a36; }
+    .case small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 22px; }
+    .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pics figure { margin: 0; }
+    .pics .wide { grid-column: 1 / -1; }
+    .pics img, .pics video { width: 100%; object-fit: cover; }
+    .pics figcaption { font-size: 13px; color: var(--muted); padding-top: 6px; }
 
-    .toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; padding: 3px; }
-    .toggle button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-    .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-
-    .bar { display: flex; justify-content: space-between; align-items: center; max-width: 1240px; margin: 16px auto 0; padding: 0 28px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-
-    /* Ring */
-    .stage {
-      position: relative;
-      height: clamp(460px, calc(100vh - 330px), 620px);
-      perspective: 1400px;
-      perspective-origin: 50% 38%;
-      overflow: hidden;
-      touch-action: pan-y;
-      cursor: grab;
-      user-select: none;
-    }
-    .stage.dragging { cursor: grabbing; }
-    .floor {
-      position: absolute; left: 50%; top: 66%; width: 1100px; height: 1100px;
-      margin-left: -550px; margin-top: -550px;
-      border-radius: 50%;
-      transform: rotateX(82deg);
-      background: radial-gradient(closest-side, rgba(23,20,15,.10), rgba(23,20,15,0) 70%);
-      pointer-events: none;
-    }
-    .ring {
-      position: absolute; left: 50%; top: 40%;
-      width: 0; height: 0;
-      transform-style: preserve-3d;
-    }
-    .card {
-      position: absolute;
-      width: var(--w, 190px); height: var(--h, 260px);
-      margin-left: calc(var(--w, 190px) / -2); margin-top: calc(var(--h, 260px) / -2);
-      transform-style: preserve-3d;
-      border: 0; padding: 0; background: transparent;
-    }
-    .card img {
-      display: block; width: 100%; height: 100%; object-fit: cover;
-      border-radius: 6px;
-      box-shadow: 0 18px 30px -18px rgba(23,20,15,.55);
-      backface-visibility: hidden;
-      pointer-events: none;
-      transition: filter .3s;
-    }
-    .card .back {
-      position: absolute; inset: 0; border-radius: 6px;
-      background: #e9e2d3;
-      transform: rotateY(180deg);
-      backface-visibility: hidden;
-    }
-    .card video {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      border-radius: 6px; opacity: 0; transition: opacity .4s; pointer-events: none;
-      backface-visibility: hidden;
-    }
-    .card.live video { opacity: 1; }
-    .tag {
-      position: absolute; top: 8px; left: 8px;
-      font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
-      background: rgba(255,253,248,.9); color: var(--ink); padding: 2px 7px; border-radius: 999px;
-      backface-visibility: hidden; pointer-events: none;
-    }
-    .grid .thumb { position: relative; }
-    .box video { max-width: 100%; max-height: 74vh; display: block; margin: 0 auto; border-radius: 6px; background: #000; }
-    .box .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); max-width: 46ch; }
-    .card:focus-visible img { outline: 2px solid var(--maroon); outline-offset: 4px; }
-
-    .caption {
-      position: absolute; left: 0; right: 0; bottom: 18px;
-      text-align: center; pointer-events: none;
-    }
-    .caption .num { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-    .caption .name { font-family: var(--display); font-size: 30px; line-height: 1.1; margin: 4px 0 2px; }
-    .caption .kind { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); }
-    .caption .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
-
-    /* Grid */
-    .grid { display: none; max-width: 1240px; margin: 20px auto 0; padding: 0 28px; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .grid figure { margin: 0; cursor: pointer; }
-    .grid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; display: block; transition: transform .4s; }
-    .grid figure:hover img { transform: translateY(-4px); }
-    .grid figcaption { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; font-size: 13px; }
-    .grid figcaption span:last-child { color: var(--muted); }
-    body.is-grid .grid { display: grid; }
-    body.is-grid .stage, body.is-grid .bar .drag-note { display: none; }
-
-    /* Lightbox */
-    .box { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; background: rgba(246,241,230,.94); padding: 24px; }
-    .box.open { display: grid; }
-    .box figure { margin: 0; max-width: min(1000px, 100%); }
-    .box img { max-width: 100%; max-height: 74vh; display: block; margin: 0 auto; border-radius: 6px; }
-    .box figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; }
-    .box .name { font-family: var(--display); font-size: 28px; }
-    .box .kind { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); }
-    .box .link { align-self: end; font-size: 13px; }
-    .x { position: absolute; top: 18px; right: 22px; border: 0; background: none; font-size: 28px; line-height: 1; }
-
-    /* Order */
-    .order { max-width: 1240px; margin: 90px auto 0; padding: 40px 28px 120px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
-    .order h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1; margin: 0 0 14px; }
-    .order p { color: var(--muted); max-width: 38ch; margin: 0; }
-    .menu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-    .menu li { border-bottom: 1px solid var(--line); }
-    .menu label { display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; cursor: pointer; }
-    .menu input { appearance: none; width: 18px; height: 18px; border: 1px solid var(--ink); border-radius: 3px; margin: 0; display: grid; place-items: center; }
-    .menu input:checked { background: var(--ink); }
-    .menu input:checked::after { content: ""; width: 8px; height: 4px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
-    .menu strong { font-weight: 500; font-size: 16px; display: block; }
-    .menu small { color: var(--muted); font-size: 13px; }
-    .menu .code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-    .print { margin-top: 22px; border: 0; background: var(--ink); color: var(--paper); padding: 14px 22px; border-radius: 999px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-    .print:disabled { opacity: .35; cursor: default; }
-
-    /* Receipt */
-    .receipt-wrap { position: fixed; top: 0; left: 50%; z-index: 50; width: 340px; margin-left: -170px; pointer-events: none; }
-    .slot { height: 10px; margin: 0 -14px; background: var(--ink); border-radius: 0 0 6px 6px; box-shadow: 0 4px 10px rgba(0,0,0,.25); position: relative; z-index: 2; }
-    .receipt {
-      pointer-events: auto;
-      background: var(--paper);
-      font-family: var(--mono); font-size: 12px; line-height: 1.55;
-      padding: 22px 22px 30px;
-      box-shadow: 0 24px 40px -20px rgba(23,20,15,.5);
-      transform: translateY(-110%);
-      -webkit-mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x;
-              mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x;
-      visibility: hidden;
-    }
-    .receipt.printing { visibility: visible; animation: feed 1.9s steps(14) forwards; }
-    .receipt.out { visibility: visible; transform: translateY(0); }
-    @keyframes feed { from { transform: translateY(-110%); } to { transform: translateY(0); } }
-    .receipt .brand { font-family: var(--display); font-size: 30px; text-align: center; line-height: 1; }
-    .receipt .center { text-align: center; }
-    .receipt hr { border: 0; border-top: 1px dashed rgba(23,20,15,.45); margin: 12px 0; }
-    .receipt .row { display: flex; justify-content: space-between; gap: 12px; }
-    .receipt .total { font-weight: 500; font-size: 13px; }
-    .receipt .barcode { height: 38px; margin: 14px 0 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px); }
-    .receipt .actions { display: flex; gap: 8px; margin-top: 16px; }
-    .receipt .actions a, .receipt .actions button { flex: 1; text-align: center; text-decoration: none; font-family: var(--ui); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 10px 8px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; }
-    .receipt .actions a { background: var(--ink); color: var(--paper); }
-
-    @media (max-width: 860px) {
-      .intro { flex-direction: column; align-items: start; padding-top: 32px; }
-      .grid { grid-template-columns: repeat(2, 1fr); padding: 0 16px; gap: 12px; }
-      .order { grid-template-columns: 1fr; padding: 32px 16px 100px; gap: 28px; }
-      .top { padding: 14px 16px; }
-      .top nav a:not(.cta):not([aria-current]) { display: none; }
-      .intro, .bar { padding-left: 16px; padding-right: 16px; }
-      .caption .name { font-size: 24px; }
-      .grid figcaption { flex-direction: column; gap: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .receipt.printing { animation: none; transform: none; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .case { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <header class="top">
-    <a href="index.html" class="mark">A²<span>Studios</span></a>
+  <header class="hdr on-dark" id="hdr">
+    <a class="logo" href="index.html">A²</a>
     <nav>
-      <a href="index.html#offer">What we offer</a>
       <a href="work.html" aria-current="page">Work</a>
       <a href="ideas.html">Ideas</a>
-      <a href="why-we-win.html">Why A²</a>
-      <a href="index.html#contact" class="cta">Get in touch</a>
+      <a class="btn" href="order.html">Build your order</a>
     </nav>
   </header>
 
-  <section class="intro">
-    <h1>Things<br>we've <em>made.</em></h1>
-    <div>
-      <p>Photos, video, design and print for real people and real businesses. Drag the ring, or switch to the grid.</p>
-      <div class="toggle" role="group" aria-label="View">
-        <button type="button" data-view="ring" aria-pressed="true">Ring</button>
-        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+  <!-- Desk -->
+  <section class="scene" id="desk" aria-label="Our worktable">
+    <div class="pin">
+      <div class="view"><div class="table" id="table">
+        <div class="grain"></div><div class="sand"></div>
+        <div class="o laptop" style="left:770px;top:130px;transform:rotate(-2deg)"><div class="lid"><img src="assets/desk/laptop-screen.jpg" alt=""></div><div class="base"><div class="keys"></div><div class="pad"></div></div></div>
+        <div class="o print" style="left:170px;top:180px;width:380px;height:470px;transform:rotate(-8deg)"><img src="assets/ring/foil-rainbow.jpg" alt="" style="object-position:60% center"><span>Kai Lenny</span></div>
+        <div class="o print" style="left:330px;top:520px;width:340px;height:430px;transform:rotate(6deg)"><img src="assets/hk-product2.jpg" alt="" style="object-position:center 25%"><span>Hokena Swim</span></div>
+        <div class="o print" style="left:120px;top:900px;width:420px;height:330px;transform:rotate(-3deg)"><img src="assets/ring/ob-skater.jpg" alt="" style="object-position:center 30%"><span>Ocean Beach</span></div>
+        <div class="o sheet" style="left:1860px;top:140px;transform:rotate(5deg)"><h6>SWEET WHEELS / CONTACT SHEET</h6><img src="assets/sw-final-side.jpg" alt=""><img src="assets/sw-logo.jpg" alt=""><img src="assets/sw-final-owner.jpg" alt=""><img src="assets/sw-final-rear.jpg" alt=""><img src="assets/sw-palette.jpg" alt=""><img src="assets/ring/sweet-wheels-open.jpg" alt=""><img src="assets/sw-final-side.jpg" alt="" style="object-position:right"><img src="assets/sw-logo.jpg" alt="" style="object-position:left"><img src="assets/sw-final-owner.jpg" alt="" style="object-position:top"><img src="assets/sw-final-rear.jpg" alt="" style="object-position:bottom"><img src="assets/sw-palette.jpg" alt="" style="object-position:right"><img src="assets/ring/sweet-wheels-open.jpg" alt="" style="object-position:left"></div>
+        <div class="o dphone" style="left:2050px;top:1040px;transform:rotate(-12deg)"><video muted loop playsinline preload="none" poster="assets/ring/skate-ink.jpg" src="assets/video/skate-zine.mp4" id="deskVid"></video></div>
+        <div class="o cup" style="left:430px;top:1330px"></div>
+        <div class="o printer" style="left:800px;top:1330px;transform:rotate(2deg)"><div class="paper" id="paper"><b>A²</b><div class="r"><span>Marketing plan</span><span>01</span></div><div class="r"><span>Website</span><span>02</span></div><div class="r"><span>Photo + video day</span><span>03</span></div><div class="r"><span>A month of posts</span><span>04</span></div></div></div>
+      </div></div>
+      <div class="shade"></div>
+      <div class="dcap" id="d0"><h1 class="big">Pull up<br>a chair.</h1><p>This is our table. Everything on it is something we made. Keep scrolling.</p></div>
+      <div class="dcap" id="d1"><h2 class="big">Photos that<br>stop the scroll.</h2><p>Kai Lenny on the water, Hokena in the garden, Ocean Beach on a Wednesday.</p></div>
+      <div class="dcap" id="d2"><h2 class="big">Websites<br>that move.</h2><p>A shop where the suits swing and turn. Try it on the Ideas page.</p></div>
+      <div class="dcap" id="d3"><h2 class="big">A brand<br>from a name.</h2><p>Sweet Wheels: logo, colors, truck, launch. $35K+ in its first season.</p></div>
+      <div class="dcap" id="d4"><h2 class="big">Edits with<br>a point of view.</h2><p>Street Tape 01: real skaters, shot on a phone, cut like a comic.</p></div>
+      <div class="dcap" id="d5"><h2 class="big">Your order<br>prints here.</h2><p>Pick what you need. We'll take it from there.</p><a class="btn light arrow" href="order.html" tabindex="-1" id="deskBtn">Build your order</a></div>
+      <div class="count" id="count">01 / 06</div>
+    </div>
+  </section>
+
+  <!-- Everything -->
+  <section class="sec" id="all">
+    <div class="sec-head"><h2 class="big h2">Everything.</h2><p class="lede muted">Tap any piece to see it big. Videos play with sound.</p></div>
+    <div class="grid" id="grid"></div>
+
+    <!-- Case: Sweet Wheels -->
+    <article class="case" id="sweet-wheels">
+      <div>
+        <h2 class="big h2">Sweet Wheels</h2>
+        <div class="meta"><div><b>Client</b>Sweet Wheels Ice Cream</div><div><b>Where</b>Fairfield County, CT</div><div><b>We did</b>Logo, colors, truck design, launch video</div></div>
+        <div class="nums">
+          <div><strong>$35K+</strong><span>First-season sales for a business that started as a name and an idea</span></div>
+          <div><strong>63</strong><span>Likes and comments on the launch post, mostly from locals</span></div>
+          <div><strong>5</strong><span>Colors chosen once and used on every part of the truck</span></div>
+          <div><strong>1</strong><span>Name turned into a logo, a set of colors and a truck</span></div>
+        </div>
+        <small>Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</small>
+        <p>The owner came to us with a name and a picture in her head of what this truck should feel like. We worked closely with her on the logo, the colors and the truck itself until it looked like the business she'd been picturing. It's on the road now.</p>
       </div>
-    </div>
+      <div class="pics">
+        <figure class="wide"><video controls playsinline preload="none" poster="assets/ring/sweet-wheels-open.jpg" src="assets/video/sweet-wheels-open.mp4"></video><figcaption>The launch video.</figcaption></figure>
+        <figure><img src="assets/sw-logo.jpg" alt="Sweet Wheels logo" loading="lazy"></figure>
+        <figure><img src="assets/sw-final-owner.jpg" alt="The owner on opening day" loading="lazy"><figcaption>The owner on opening day.</figcaption></figure>
+        <figure class="wide"><img src="assets/sw-final-side.jpg" alt="The finished truck" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <!-- Case: Hokena -->
+    <article class="case" id="hokena">
+      <div>
+        <h2 class="big h2">Hokena Swim</h2>
+        <div class="meta"><div><b>Client</b>Hokena Swim, small batch swimwear</div><div><b>Where</b>Coachella Valley and Point Loma</div><div><b>We did</b>Event and product photos, social</div></div>
+        <div class="nums">
+          <div><strong>2</strong><span>Events: Reset Festival and a wellness morning at Moniker General</span></div>
+          <div><strong>3</strong><span>Kinds of photos each day: the suits, the booth, the people</span></div>
+          <div><strong>1</strong><span>Library of photos to post from all year</span></div>
+          <div><strong>5%</strong><span>Of every sale goes to Surfrider San Diego or the Humane Society</span></div>
+        </div>
+        <p>Hokena makes swimwear by hand in San Diego, in small runs, on recycled fabric. We went where their customers already were and shot two days of it: the suits on people, the booth as it actually looked, and the crowd around it.</p>
+      </div>
+      <div class="pics">
+        <figure class="wide"><img src="assets/hk-product.jpg" alt="Hokena orchid print bikini" loading="lazy"></figure>
+        <figure><img src="assets/hk-booth.jpg" alt="Hokena booth at Reset Festival" loading="lazy"><figcaption>Reset Festival, Coachella Valley.</figcaption></figure>
+        <figure><img src="assets/hk-event.jpg" alt="Wellness class at Moniker General" loading="lazy"><figcaption>Moniker General, Liberty Station.</figcaption></figure>
+      </div>
+    </article>
   </section>
-
-  <div class="bar">
-    <span id="count"></span>
-    <span class="drag-note">Drag to spin</span>
-  </div>
-
-  <section class="stage" id="stage" aria-label="Work, drag to spin">
-    <div class="floor"></div>
-    <div class="ring" id="ring"></div>
-    <div class="caption" aria-live="polite">
-      <div class="num" id="capNum"></div>
-      <div class="name" id="capName"></div>
-      <div class="kind" id="capKind"></div>
-      <div class="hint">Click the front one to open it</div>
-    </div>
-  </section>
-
-  <section class="grid" id="grid" aria-label="Work, grid"></section>
 
   <div class="box" id="box" role="dialog" aria-modal="true" aria-labelledby="boxName">
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <figure>
       <img id="boxImg" alt="" />
       <video id="boxVid" controls playsinline hidden></video>
-      <figcaption>
-        <div>
-          <div class="name" id="boxName"></div>
-          <div class="kind" id="boxKind"></div>
-          <p class="note" id="boxNote" hidden></p>
-        </div>
-        <a class="link" id="boxLink" href="#" hidden>See the full project &rarr;</a>
-      </figcaption>
+      <figcaption><div><div class="big h3" id="boxName"></div><div id="boxKind" style="color:rgba(255,255,255,.7)"></div><p class="note" id="boxNote" hidden></p></div></figcaption>
     </figure>
   </div>
 
-  <section class="order" id="order">
-    <div>
-      <h2>Build your order.</h2>
-      <p>Pick what you need. We'll print you a receipt you can send straight to us, then we'll follow up with a price.</p>
+  <footer class="ftr">
+    <h2 class="big">Your shop<br>is next.</h2>
+    <div class="row">
+      <p class="lede" style="color:rgba(255,255,255,.75)">Tell us what you sell. We'll come back with a plan for your first month.</p>
+      <a class="btn light arrow" href="order.html">Build your order</a>
     </div>
-    <div>
-      <ul class="menu" id="menu"></ul>
-      <button class="print" id="printBtn" type="button" disabled>Print my receipt</button>
-    </div>
-  </section>
-
-  <div class="receipt-wrap" aria-live="polite">
-    <div class="slot" id="slot" hidden></div>
-    <div class="receipt" id="receipt"></div>
-  </div>
+    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="order.html">Order</a></span></small>
+  </footer>
 
   <script>
-    // Work shown on the ring and the grid. Swap or add items here.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+
+    // ---------- Desk ----------
+    // camera stops on the table: [x, y, zoom] for a 1280x800 frame
+    const STOPS = [[0,0,.48],[60,110,1.0],[497,140,.95],[1487,120,1.15],[893,633,.75],[457,960,1.2]];
+    const STOPS_SM = [[700,0,.5],[100,100,.62],[790,0,.5],[1840,60,.55],[1900,339,.62],[700,339,.62]];
+    const table = document.getElementById('table');
+    const desk = document.getElementById('desk');
+    const caps = [...document.querySelectorAll('.dcap')];
+    const paper = document.getElementById('paper');
+    const count = document.getElementById('count');
+    const vid = document.getElementById('deskVid');
+    const hdr = document.getElementById('hdr');
+
+    function render(p) {
+      const sm = innerWidth < 760;
+      const S = sm ? STOPS_SM : STOPS;
+      const fit = sm ? 1 : Math.max(innerWidth / 1280, innerHeight / 800);
+      const n = S.length - 1, f = Math.min(n - 1e-6, p * n), i = Math.floor(f), t = f - i;
+      const tt = ease(cl((t - .35) / .65));
+      const a = S[i], b = S[i + 1];
+      const x = a[0] + (b[0] - a[0]) * tt, y = a[1] + (b[1] - a[1]) * tt, s = (a[2] + (b[2] - a[2]) * tt) * fit;
+      table.style.transform = `scale(${s}) translate(${-x}px,${-y}px)`;
+      caps.forEach((c, k) => {
+        let o = 0;
+        if (k === i) o = 1 - cl((t - .2) / .15);
+        if (k === i + 1) o = cl((t - .85) / .15);
+        if (p >= .999 && k === n) o = 1;
+        c.style.opacity = o; c.style.transform = `translateY(${(1 - o) * 16}px)`;
+        c.style.pointerEvents = o > .5 ? 'auto' : 'none';
+      });
+      const cur = t > .85 ? i + 1 : i;
+      count.textContent = String(Math.min(n, cur) + 1).padStart(2, '0') + ' / ' + String(n + 1).padStart(2, '0');
+      const rp = cl((f - (n - .45)) / .4);
+      paper.style.height = (rp * 230) + 'px';
+      paper.style.top = (41 - rp * 220) + 'px';
+      document.getElementById('deskBtn').tabIndex = p > .97 ? 0 : -1;
+      if (!reduce) { if (f > 3.4 && f < 4.8) vid.play().catch(() => {}); else vid.pause(); }
+    }
+    function onScroll() {
+      const r = desk.getBoundingClientRect();
+      const p = reduce ? 1 : cl(-r.top / (desk.offsetHeight - innerHeight));
+      render(p);
+      hdr.classList.toggle('on-dark', r.bottom > 70);
+      hdr.classList.toggle('solid', r.bottom <= 70);
+    }
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    window.render = render;
+
+    // ---------- Everything grid + lightbox ----------
     const WORK = [
-      { img: 'assets/sw-final-side.jpg', video: 'assets/video/sweet-wheels-open.mp4', name: 'Sweet Wheels', kind: 'Logo, truck design, launch video', link: 'index.html#work' },
-      { img: 'assets/ring/surf-board.jpg', name: 'Surf session', kind: 'Lifestyle photos' },
-      { img: 'assets/ring/ob-skater.jpg', name: 'Ocean Beach', kind: 'Street photos' },
-      { img: 'assets/hk-product2.jpg', name: 'Hokena Swim', kind: 'Product and event photos', link: 'index.html#work' },
-      { img: 'assets/ring/foil-rainbow.jpg', name: 'On the water', kind: 'Action photos' },
-      { img: 'assets/ring/gallery.jpg', name: 'Gallery install', kind: 'Art documentation' },
-      { img: 'assets/ring/wreck-drone.jpg', video: 'assets/video/wreck-drone.mp4', name: 'The wreck', kind: 'Drone video' },
-      { img: 'assets/ring/skate-dna.jpg', video: 'assets/video/skate-dna.mp4', name: 'Skate DNA', kind: 'Spec campaign', note: 'Spec work: our own campaign idea for Vans. Not made for or approved by Vans.' },
-      { img: 'assets/ring/film-barn.jpg', name: 'On film', kind: 'Color film photos' },
-      { img: 'assets/reel-poster.jpg', video: 'assets/reel.mp4', name: 'Surf film night', kind: 'Event reel' },
-      { img: 'assets/ring/shark-dive.jpg', video: 'assets/video/shark-dive.mp4', name: 'Shark dive', kind: 'Underwater video' },
-      { img: 'assets/ring/ob-friends.jpg', name: 'OB on a Wednesday', kind: 'Street photos' },
+      { img: 'assets/sw-final-side.jpg', video: 'assets/video/sweet-wheels-open.mp4', name: 'Sweet Wheels', kind: 'Logo, truck, launch video' },
+      { img: 'assets/ring/foil-rainbow.jpg', name: 'Kai Lenny', kind: 'Action photos' },
+      { img: 'assets/hk-product2.jpg', name: 'Hokena Swim', kind: 'Product and event photos' },
       { img: 'assets/ring/skate-ink.jpg', video: 'assets/video/skate-zine.mp4', name: 'Street Tape 01', kind: 'Animated skate edit' },
-      { img: 'assets/ring/surf-pair.jpg', name: 'Golden hour', kind: 'Lifestyle photos' }
+      { img: 'assets/shoot/jen04829.jpg', name: 'Golden hour', kind: 'Lifestyle photos' },
+      { img: 'assets/ring/wreck-drone.jpg', video: 'assets/video/wreck-drone.mp4', name: 'The wreck', kind: 'Drone video' },
+      { img: 'assets/ring/ob-skater.jpg', name: 'Ocean Beach', kind: 'Street photos' },
+      { img: 'assets/ring/skate-dna.jpg', video: 'assets/video/skate-dna.mp4', name: 'Skate DNA', kind: 'Spec campaign', spec: true, note: 'Spec work: our own campaign idea for Vans. Not made for or approved by Vans.' },
+      { img: 'assets/ring/gallery.jpg', name: 'Gallery install', kind: 'Art documentation' },
+      { img: 'assets/ring/shark-dive.jpg', video: 'assets/video/shark-dive.mp4', name: 'Shark dive', kind: 'Underwater video' },
+      { img: 'assets/reel-poster.jpg', video: 'assets/reel.mp4', name: 'Surf film night', kind: 'Event reel' },
+      { img: 'assets/ring/film-barn.jpg', name: 'On film', kind: 'Color film photos' }
     ];
-
-    const SERVICES = [
-      { code: 'MP', name: 'Personal marketing plan', note: 'What to post, send, and say, made for your business' },
-      { code: 'WB', name: 'Website', note: 'Designed and built, easy for you to update' },
-      { code: 'PH', name: 'Photos', note: 'Product, people, events' },
-      { code: 'VD', name: 'Video and reels', note: 'Shot and edited for social' },
-      { code: 'DR', name: 'Drone', note: 'Aerial photos and video' },
-      { code: 'LG', name: 'Logo and colors', note: 'One look you can use everywhere' },
-      { code: 'PR', name: 'Flyers, signs, print', note: 'Menus, posters, cards' },
-      { code: 'VH', name: 'Truck or storefront design', note: 'Wraps and windows' },
-      { code: 'SO', name: 'Social posts', note: 'A month planned and posted' },
-      { code: 'EM', name: 'Email', note: 'Newsletters to your customers' }
-    ];
-
-    const EMAIL = 'hello@yourdomain.com'; // TODO: real A² email
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pad = n => String(n).padStart(2, '0');
-
-    // ---------- Ring ----------
-    const ring = document.getElementById('ring');
-    const stage = document.getElementById('stage');
-    const N = WORK.length;
-    const STEP = 360 / N;
-    let radius = 520;
-    const cards = WORK.map((w, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'card';
-      b.setAttribute('aria-label', `${w.name}, ${w.kind}`);
-      b.innerHTML = `<img src="${w.img}" alt="${w.name}, ${w.kind}" loading="${i < 4 ? 'eager' : 'lazy'}">` +
-        (w.video ? `<video muted loop playsinline preload="none" poster="${w.img}" src="${w.video}"></video><span class="tag">Video</span>` : '');
-      b.addEventListener('click', () => {
-        if (moved) return;
-        if (i === frontIndex()) openBox(i); else goTo(i);
-      });
-      ring.appendChild(b);
-      return b;
-    });
-
-    function layout() {
-      const w = stage.clientWidth;
-      const cw = w < 600 ? 130 : 190;
-      const ch = Math.round(cw * 1.37);
-      radius = Math.max(260, Math.min(560, w * 0.42));
-      cards.forEach((c, i) => {
-        c.style.setProperty('--w', cw + 'px');
-        c.style.setProperty('--h', ch + 'px');
-        c.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)`;
-      });
-      render();
-    }
-
-    let playing = -1;
-    let angle = 0, vel = 0, dragging = false, moved = false, lastX = 0, lastT = 0, idle = 0, target = null;
-
-    function frontIndex() {
-      const a = ((-angle % 360) + 360) % 360;
-      return Math.round(a / STEP) % N;
-    }
-
-    function render() {
-      ring.style.transform = `translateZ(${-radius}px) rotateX(-6deg) rotateY(${angle}deg)`;
-      // fade cards toward the back
-      cards.forEach((c, i) => {
-        let d = ((i * STEP + angle) % 360 + 360) % 360;
-        if (d > 180) d = 360 - d;
-        const img = c.firstChild;
-        img.style.filter = `grayscale(${Math.min(1, d / 120) * 0.6}) brightness(${1 - Math.min(1, d / 180) * 0.25})`;
-        c.tabIndex = d < STEP / 2 ? 0 : -1;
-      });
-      const f = frontIndex();
-      if (f !== playing) {
-        cards.forEach((c, i) => { const v = c.querySelector('video'); if (!v) return; if (i === f && !reduceMotion) { v.play().catch(() => {}); c.classList.add('live'); } else { v.pause(); c.classList.remove('live'); } });
-        playing = f;
-      }
-      document.getElementById('capNum').textContent = `${pad(f + 1)} / ${pad(N)}`;
-      document.getElementById('capName').textContent = WORK[f].name;
-      document.getElementById('capKind').textContent = WORK[f].kind;
-    }
-
-    function goTo(i) {
-      // shortest path to put card i in front
-      const want = -i * STEP;
-      let diff = ((want - angle) % 360 + 540) % 360 - 180;
-      target = angle + diff;
-      vel = 0;
-    }
-
-    function tick() {
-      if (!dragging) {
-        if (target !== null) {
-          angle += (target - angle) * 0.12;
-          if (Math.abs(target - angle) < 0.05) { angle = target; target = null; }
-        } else if (Math.abs(vel) > 0.01) {
-          angle += vel;
-          vel *= 0.94;
-          if (Math.abs(vel) < 0.05) { vel = 0; target = Math.round(angle / STEP) * STEP; }
-        } else if (!reduceMotion && performance.now() - idle > 3500) {
-          angle -= 0.06; // slow drift when nobody is touching it
-        }
-      }
-      render();
-      requestAnimationFrame(tick);
-    }
-
-    stage.addEventListener('pointerdown', e => {
-      dragging = true; moved = false; target = null; vel = 0;
-      lastX = e.clientX; lastT = performance.now();
-      stage.classList.add('dragging');
-    });
-    window.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      if (Math.abs(dx) > 2) moved = true;
-      const now = performance.now();
-      const delta = dx * 0.25;
-      angle += delta;
-      vel = delta / Math.max(1, (now - lastT) / 16);
-      lastX = e.clientX; lastT = now;
-    });
-    window.addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false; idle = performance.now();
-      stage.classList.remove('dragging');
-      setTimeout(() => { moved = false; }, 0);
-    });
-    stage.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); angle -= e.deltaX * 0.15; target = null; idle = performance.now(); }
-    }, { passive: false });
-    stage.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { goTo((frontIndex() - 1 + N) % N); idle = performance.now(); }
-      if (e.key === 'ArrowRight') { goTo((frontIndex() + 1) % N); idle = performance.now(); }
-    });
-
-    // ---------- Grid ----------
     const grid = document.getElementById('grid');
     WORK.forEach((w, i) => {
       const f = document.createElement('figure');
-      f.innerHTML = `<div class="thumb"><img src="${w.img}" alt="${w.name}, ${w.kind}" loading="lazy">${w.video ? '<span class="tag">Video</span>' : ''}</div><figcaption><span>${w.name}</span><span>${w.kind}</span></figcaption>`;
-      f.addEventListener('click', () => openBox(i));
+      f.className = 'gi'; f.tabIndex = 0;
+      f.innerHTML = `<div class="ph"><img src="${w.img}" alt="${w.name}, ${w.kind}" loading="lazy">${w.video ? '<span class="tag">Video</span>' : ''}${w.spec ? '<span class="spec">Spec</span>' : ''}</div><figcaption><b>${w.name}</b><span>${w.kind}</span></figcaption>`;
+      f.addEventListener('click', () => open(i));
+      f.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); });
       grid.appendChild(f);
     });
-    document.getElementById('count').textContent = `${N} pieces`;
-
-    document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
-      const v = b.dataset.view;
-      document.body.classList.toggle('is-grid', v === 'grid');
-      document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      if (v === 'ring') layout();
-    }));
-
-    // ---------- Lightbox ----------
-    const box = document.getElementById('box');
-    function openBox(i) {
+    const box = document.getElementById('box'), bi = document.getElementById('boxImg'), bv = document.getElementById('boxVid');
+    function open(i) {
       const w = WORK[i];
-      const bi = document.getElementById('boxImg'), bv = document.getElementById('boxVid');
       if (w.video) { bi.hidden = true; bv.hidden = false; bv.poster = w.img; bv.src = w.video; bv.play().catch(() => {}); }
       else { bv.hidden = true; bv.pause(); bv.removeAttribute('src'); bi.hidden = false; bi.src = w.img; bi.alt = `${w.name}, ${w.kind}`; }
-      const bn = document.getElementById('boxNote'); bn.hidden = !w.note; bn.textContent = w.note || '';
       document.getElementById('boxName').textContent = w.name;
       document.getElementById('boxKind').textContent = w.kind;
-      const link = document.getElementById('boxLink');
-      link.hidden = !w.link; if (w.link) link.href = w.link;
-      box.classList.add('open');
-      box.querySelector('.x').focus();
+      const n = document.getElementById('boxNote'); n.hidden = !w.note; n.textContent = w.note || '';
+      box.classList.add('open'); box.querySelector('.x').focus();
     }
-    function closeBox() { box.classList.remove('open'); const bv = document.getElementById('boxVid'); bv.pause(); }
-    box.addEventListener('click', e => { if (e.target === box || e.target.hasAttribute('data-close')) closeBox(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBox(); closeReceipt(); } });
-
-    // ---------- Order + receipt ----------
-    const menu = document.getElementById('menu');
-    SERVICES.forEach(s => {
-      const li = document.createElement('li');
-      li.innerHTML = `<label><input type="checkbox" value="${s.code}"><span><strong>${s.name}</strong><small>${s.note}</small></span><span class="code">${s.code}</span></label>`;
-      menu.appendChild(li);
-    });
-    const printBtn = document.getElementById('printBtn');
-    const picked = () => SERVICES.filter(s => menu.querySelector(`input[value="${s.code}"]`).checked);
-    menu.addEventListener('change', () => { printBtn.disabled = picked().length === 0; });
-
-    const receipt = document.getElementById('receipt');
-    const slot = document.getElementById('slot');
-
-    printBtn.addEventListener('click', () => {
-      const items = picked();
-      const now = new Date();
-      const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-      const no = 'A2-' + String(now.getTime()).slice(-5);
-      const lines = items.map((s, i) => `<div class="row"><span>${pad(i + 1)} ${s.name}</span><span>${s.code}</span></div>`).join('');
-      const body = `Hi A², here's my order (${no}):%0D%0A%0D%0A${items.map(s => '- ' + encodeURIComponent(s.name)).join('%0D%0A')}%0D%0A%0D%0AMy business:%0D%0AWhen I need it:`;
-      receipt.innerHTML = `
-        <div class="brand">A²</div>
-        <div class="center">STUDIOS · SAN DIEGO</div>
-        <hr>
-        <div class="row"><span>${date}</span><span>${time}</span></div>
-        <div class="row"><span>ORDER</span><span>${no}</span></div>
-        <hr>
-        ${lines}
-        <hr>
-        <div class="row"><span>ITEMS</span><span>${items.length}</span></div>
-        <div class="row total"><span>TOTAL</span><span>QUOTED AFTER A CALL</span></div>
-        <hr>
-        <div class="center">MADE BY PEOPLE, NOT TEMPLATES</div>
-        <div class="barcode" aria-hidden="true"></div>
-        <div class="center">${no}</div>
-        <div class="actions">
-          <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Order ' + no)}&body=${body}">Send to A²</a>
-          <button type="button" id="closeReceipt">Close</button>
-        </div>`;
-      receipt.classList.remove('out', 'printing');
-      slot.hidden = false;
-      void receipt.offsetWidth; // restart the animation
-      receipt.classList.add(reduceMotion ? 'out' : 'printing');
-      document.getElementById('closeReceipt').addEventListener('click', closeReceipt);
-    });
-
-    function closeReceipt() {
-      receipt.classList.remove('out', 'printing');
-      slot.hidden = true;
-    }
-
-    window.addEventListener('resize', layout);
-    layout();
-    requestAnimationFrame(tick);
+    function close() { box.classList.remove('open'); bv.pause(); }
+    box.addEventListener('click', e => { if (e.target === box || e.target.hasAttribute('data-close')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   </script>
 </body>
 </html>

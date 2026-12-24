@@ -3,514 +3,287 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A² Studios · Creative &amp; Marketing Studio, San Diego</title>
-  <meta name="description" content="A² Studios is a creative and marketing studio in San Diego. Photos, video, logos, flyers, and email marketing for local businesses." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="work-images.css" />
+  <title>A² Studios · We shoot once. You post all month.</title>
+  <meta name="description" content="A² Studios is a two-person marketing studio in San Diego. One shoot becomes your posts, stories, flyers, website and emails for the month." />
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    /* ---------- One shoot scene ---------- */
+    #shoot { height: 460vh; background: radial-gradient(90% 70% at 50% 42%, #2c2824, #0e0d0c 78%); color: var(--white); }
+    #shoot .pin { display: block; }
+    .stage { position: absolute; left: 50%; top: 46%; width: 1280px; height: 800px; margin: -400px 0 0 -640px; perspective: 1600px; perspective-origin: 50% 44%; transform-origin: 50% 50%; }
+    .orbit { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; }
+    .it { position: absolute; transform-style: preserve-3d; box-shadow: 0 50px 70px -36px rgba(0,0,0,.85); will-change: transform, opacity; }
+    .it img { width: 100%; height: 100%; object-fit: cover; }
+    .it .lbl { position: absolute; left: 0; right: 0; bottom: -32px; text-align: center; font-weight: 600; font-size: 15px; color: #d9d4ca; }
+    .hero-photo { width: 560px; height: 380px; margin: -190px 0 0 -280px; background: #f7f5f0; padding: 14px 14px 44px; }
+    .hero-photo span { position: absolute; left: 16px; bottom: 12px; color: #333; font-weight: 600; font-size: 15px; }
+    .phone { background: #111; border-radius: 32px; padding: 9px; }
+    .phone img { border-radius: 24px; }
+    .post { width: 230px; height: 420px; margin: -210px 0 0 -115px; }
+    .post .cap { position: absolute; left: 9px; right: 9px; bottom: 9px; background: #fff; color: #111; border-radius: 0 0 24px 24px; padding: 8px 12px 12px; font-size: 12px; line-height: 1.35; }
+    .story { width: 220px; height: 430px; margin: -215px 0 0 -110px; }
+    .story .bar { position: absolute; left: 22px; right: 22px; top: 20px; height: 3px; background: rgba(255,255,255,.5); border-radius: 2px; }
+    .story .bar::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: #fff; }
+    .story b { position: absolute; left: 22px; bottom: 30px; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 28px; line-height: .9; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+    .flyer { width: 260px; height: 370px; margin: -185px 0 0 -130px; background: var(--maroon); padding: 16px; }
+    .flyer img { height: 210px; filter: grayscale(1) contrast(1.1); }
+    .flyer h4 { margin: 12px 0 0; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; line-height: .88; text-transform: uppercase; }
+    .flyer p { margin: 8px 0 0; font-size: 13px; }
+    .web { width: 440px; height: 300px; margin: -150px 0 0 -220px; background: #1d1d1f; border-radius: 14px; padding: 12px; }
+    .web .site { width: 100%; height: 100%; background: #fff; color: #111; overflow: hidden; border-radius: 4px; display: grid; grid-template-rows: auto 1fr; }
+    .web .nav { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 10px; font-weight: 700; }
+    .web .hero { position: relative; }
+    .web .hero img { height: 100%; }
+    .web .hero b { position: absolute; left: 14px; bottom: 14px; color: #fff; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: .9; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+    .mail { width: 290px; height: 340px; margin: -170px 0 0 -145px; background: #fff; color: #111; padding: 16px; font-size: 14px; }
+    .mail img { height: 140px; margin-bottom: 10px; object-position: center 30%; }
+    .mail div { border-bottom: 1px solid #e6e2da; padding: 6px 0; }
+    .board { width: 420px; height: 240px; margin: -120px 0 0 -210px; border: 8px solid #e9e6df; }
+    .board b { position: absolute; left: 18px; bottom: 16px; color: #fff; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 40px; line-height: .88; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+    .words { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(36px, 7vh, 72px); text-align: center; padding: 0 var(--pad); pointer-events: none; }
+    .words > div { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; padding: 0 var(--pad); }
+    .words .big { font-size: clamp(44px, 6.6vw, 100px); text-shadow: 0 6px 40px rgba(0,0,0,.55); }
+    .words p { margin: 14px auto 0; font-size: clamp(16px, 1.5vw, 20px); color: #d9d4ca; max-width: 46ch; }
+    .cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 13px; color: #a9a39a; letter-spacing: .04em; }
+    .rcpt { position: absolute; left: 50%; top: 84px; width: 340px; margin-left: -170px; background: #fff; color: #111; padding: 26px 24px 22px; font-size: 16px; line-height: 1.5; z-index: 5; transform: translateY(-110%); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+      -webkit-mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x; mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x; }
+    .rcpt .lg { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; line-height: 1; }
+    .rcpt small { display: block; color: var(--muted); margin: 2px 0 12px; }
+    .rcpt .r { display: flex; justify-content: space-between; border-bottom: 1px dashed #c9c4ba; padding: 4px 0; }
+    .rcpt .btn { display: block; text-align: center; margin-top: 16px; }
+
+    /* ---------- Work strip ---------- */
+    .strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(260px, 30vw, 440px); gap: 14px; overflow-x: auto; padding: 0 var(--pad) 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .strip::-webkit-scrollbar { display: none; }
+    .card { position: relative; scroll-snap-align: start; text-decoration: none; display: block; }
+    .card .ph { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #ddd; }
+    .card .ph img, .card .ph video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .card:hover .ph img { transform: scale(1.03); }
+    .card h3 { margin: 14px 0 2px; font-size: 20px; font-weight: 700; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* ---------- For you ---------- */
+    .foryou { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tile { position: relative; display: block; text-decoration: none; color: var(--white); aspect-ratio: 3/4; overflow: hidden; background: #222; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .tile:hover img { transform: scale(1.04); }
+    .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.72)); }
+    .tile div { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; }
+    .tile .big { font-size: clamp(24px, 2.4vw, 34px); }
+    .tile p { margin: 8px 0 0; font-size: 15px; color: rgba(255,255,255,.85); }
+
+    /* ---------- Three ways ---------- */
+    .ways { border-top: 2px solid var(--ink); }
+    .way { display: grid; grid-template-columns: 90px 1.1fr 1.4fr auto; gap: 24px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .way .n { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 22px; color: var(--maroon); }
+    .way p { margin: 0; color: #3d3a36; max-width: 46ch; }
+    .way .price { font-weight: 700; white-space: nowrap; }
+
+    /* ---------- Proof ---------- */
+    .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pf { position: relative; background: var(--white); display: grid; grid-template-rows: auto 1fr; text-decoration: none; }
+    .pf .ph { aspect-ratio: 16/10; overflow: hidden; }
+    .pf .ph img, .pf .ph video { width: 100%; height: 100%; object-fit: cover; }
+    .pf .bd { padding: 24px 24px 28px; display: grid; gap: 10px; align-content: start; }
+    .pf .stat { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: .9; color: var(--maroon); }
+    .pf h3 { margin: 0; font-size: 22px; }
+    .pf p { margin: 0; color: #3d3a36; }
+    .pf small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    @media (max-width: 900px) {
+      .foryou { grid-template-columns: 1fr 1fr; }
+      .way { grid-template-columns: 50px 1fr; }
+      .way p, .way .price { grid-column: 2; }
+      .proof { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-  <div class="bg"></div>
-  <div class="grain"></div>
-
-  <header class="site-header">
-    <a href="#top" class="site-mark">A²<span>Studios</span></a>
-    <nav class="header-nav">
-      <a href="#offer" class="nav-link">What we offer</a>
-      <a href="work.html" class="nav-link">Work</a>
-      <a href="ideas.html" class="nav-link">Ideas</a>
-      <a href="why-we-win.html" class="nav-link">Why A²</a>
-      <a href="#contact" class="header-cta">Get in touch</a>
+  <header class="hdr on-dark" id="hdr">
+    <a class="logo" href="index.html">A²</a>
+    <nav>
+      <a href="work.html">Work</a>
+      <a href="ideas.html">Ideas</a>
+      <a class="btn" href="order.html">Build your order</a>
     </nav>
   </header>
 
-  <main id="top">
-
-    <section class="hero container">
-      <h1 class="wordmark">A²</h1>
-      <p class="wordmark-sub">Studios</p>
-      <p class="hero-line">A creative and marketing studio in San Diego, building a personalized plan to tell your story.</p>
-      <a href="#work" class="hero-cue">See our work</a>
-    </section>
-
-    <section class="section container">
-      <div class="panel intro-grid">
-        <p class="rule-label">Creative &amp; marketing studio</p>
-        <h2>Your story, your vision, told with a personal touch by people who actually know San Diego.</h2>
-        <div class="rotator">
-          <p class="rotator-label">We do</p>
-          <ul class="capabilities" id="capList">
-            <li>Photography &amp; video</li>
-            <li>Social posts</li>
-            <li>Logos &amp; the overall look</li>
-            <li>Flyers &amp; print</li>
-            <li>Email marketing</li>
-            <li>Personal marketing plans</li>
-            <li>Websites</li>
-          </ul>
-          <svg class="spiral" viewBox="0 0 88 88" width="86" height="86" aria-hidden="true"><circle cx="28.56" cy="13.71" r="2.10" style="animation-delay:0ms" /><circle cx="59.44" cy="74.29" r="2.10" style="animation-delay:17ms" /><circle cx="24.03" cy="18.03" r="2.05" style="animation-delay:34ms" /><circle cx="63.97" cy="69.97" r="2.05" style="animation-delay:51ms" /><circle cx="20.53" cy="22.96" r="2.00" style="animation-delay:68ms" /><circle cx="67.47" cy="65.04" r="2.00" style="animation-delay:85ms" /><circle cx="18.13" cy="28.27" r="1.95" style="animation-delay:102ms" /><circle cx="69.87" cy="59.73" r="1.95" style="animation-delay:119ms" /><circle cx="16.84" cy="33.72" r="1.90" style="animation-delay:136ms" /><circle cx="71.16" cy="54.28" r="1.90" style="animation-delay:153ms" /><circle cx="16.63" cy="39.09" r="1.85" style="animation-delay:170ms" /><circle cx="71.37" cy="48.91" r="1.85" style="animation-delay:187ms" /><circle cx="17.44" cy="44.18" r="1.80" style="animation-delay:204ms" /><circle cx="70.56" cy="43.82" r="1.80" style="animation-delay:221ms" /><circle cx="19.14" cy="48.81" r="1.75" style="animation-delay:238ms" /><circle cx="68.86" cy="39.19" r="1.75" style="animation-delay:255ms" /><circle cx="21.59" cy="52.84" r="1.70" style="animation-delay:272ms" /><circle cx="66.41" cy="35.16" r="1.70" style="animation-delay:289ms" /><circle cx="24.64" cy="56.14" r="1.65" style="animation-delay:306ms" /><circle cx="63.36" cy="31.86" r="1.65" style="animation-delay:323ms" /><circle cx="28.11" cy="58.64" r="1.60" style="animation-delay:340ms" /><circle cx="59.89" cy="29.36" r="1.60" style="animation-delay:357ms" /><circle cx="31.80" cy="60.31" r="1.55" style="animation-delay:374ms" /><circle cx="56.20" cy="27.69" r="1.55" style="animation-delay:391ms" /><circle cx="35.55" cy="61.16" r="1.50" style="animation-delay:408ms" /><circle cx="52.45" cy="26.84" r="1.50" style="animation-delay:425ms" /><circle cx="39.17" cy="61.23" r="1.45" style="animation-delay:442ms" /><circle cx="48.83" cy="26.77" r="1.45" style="animation-delay:459ms" /><circle cx="42.52" cy="60.59" r="1.40" style="animation-delay:476ms" /><circle cx="45.48" cy="27.41" r="1.40" style="animation-delay:493ms" /><circle cx="45.47" cy="59.34" r="1.35" style="animation-delay:510ms" /><circle cx="42.53" cy="28.66" r="1.35" style="animation-delay:527ms" /><circle cx="47.92" cy="57.62" r="1.30" style="animation-delay:544ms" /><circle cx="40.08" cy="30.38" r="1.30" style="animation-delay:561ms" /><circle cx="49.79" cy="55.56" r="1.25" style="animation-delay:578ms" /><circle cx="38.21" cy="32.44" r="1.25" style="animation-delay:595ms" /><circle cx="51.07" cy="53.32" r="1.20" style="animation-delay:612ms" /><circle cx="36.93" cy="34.68" r="1.20" style="animation-delay:629ms" /><circle cx="51.74" cy="51.03" r="1.15" style="animation-delay:646ms" /><circle cx="36.26" cy="36.97" r="1.15" style="animation-delay:663ms" /><circle cx="51.84" cy="48.84" r="1.10" style="animation-delay:680ms" /><circle cx="36.16" cy="39.16" r="1.10" style="animation-delay:697ms" /><circle cx="51.44" cy="46.88" r="1.05" style="animation-delay:714ms" /><circle cx="36.56" cy="41.12" r="1.05" style="animation-delay:731ms" /><circle cx="50.62" cy="45.24" r="1.00" style="animation-delay:748ms" /><circle cx="37.38" cy="42.76" r="1.00" style="animation-delay:765ms" /><circle cx="49.50" cy="44.00" r="0.95" style="animation-delay:782ms" /><circle cx="38.50" cy="44.00" r="0.95" style="animation-delay:799ms" /></svg>
-        </div>
-        <p class="intro-sub">One place, start to finish.</p>
-      </div>
-    </section>
-
-    <section class="section container">
-      <div class="panel">
-        <div class="why-grid">
-          <div class="why-block">
-            <h3>Why us</h3>
-            <p>Every small business needs creative and marketing help, but a big agency rarely finds what makes a local business matter to its customers. We start there. Then we handle everything end to end, so you work with one team instead of five, and the result looks like your business, not a template.</p>
-          </div>
-          <div class="why-block">
-            <h3>Who we serve</h3>
-            <p>Local San Diego businesses. Restaurants, shops, service businesses, and small brands that want work that looks like them and like San Diego, not like stock photos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="offer" class="section container">
-      <div class="panel">
-        <div class="section-head">
-          <p class="eyebrow">What we offer</p>
-          <h2>Three ways we help</h2>
-        </div>
-        <ol class="offer-index">
-          <li class="offer-row">
-            <span class="offer-num">01</span>
-            <h3>Photos, video &amp; social</h3>
-            <p>Photos, video, and social posts that show what makes your business worth talking about.</p>
-            <span class="offer-arrow" aria-hidden="true">&#8594;</span>
-          </li>
-          <li class="offer-row">
-            <span class="offer-num">02</span>
-            <h3>Logos, websites &amp; design</h3>
-            <p>Logos, websites, flyers, signs, and print. One clear look that runs from your logo to your homepage to the counter.</p>
-            <span class="offer-arrow" aria-hidden="true">&#8594;</span>
-          </li>
-          <li class="offer-row">
-            <span class="offer-num">03</span>
-            <h3>Marketing</h3>
-            <p>A marketing plan made for your business, not a template, plus the emails and posts that carry it out so it actually reaches new people.</p>
-            <span class="offer-arrow" aria-hidden="true">&#8594;</span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="ideas" class="section container">
-      <div class="panel ideas-band">
-        <div class="section-head">
-          <p class="eyebrow">What we'd make for you</p>
-          <h2>Pick your kind of business. See a working sample.</h2>
-        </div>
-        <div class="idea-links">
-          <a href="ideas.html#clothing"><span>01</span>Clothing brand<em>A shop where the clothes move</em></a>
-          <a href="ideas.html#beauty"><span>02</span>Beauty brand<em>One product, made to want</em></a>
-          <a href="ideas.html#cafe"><span>03</span>Cafe or restaurant<em>Your block, on your site</em></a>
-          <a href="ideas.html#skate"><span>04</span>Surf and skate<em>Real skaters, zero dollars</em></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="section container">
-      <div class="panel">
-        <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>A look at what we make</h2>
-        </div>
-        <div class="projects">
-          <p class="rule-label">Selected projects</p>
-          <div class="project-list">
-            <button class="project-card" type="button" data-project="sweet-wheels">
-              <span class="project-thumb">
-                <img src="assets/sw-logo.jpg" alt="" />
-              </span>
-              <span class="project-meta">
-                <span class="project-name">Sweet Wheels</span>
-                <span class="project-kind">Logo, colors, truck design</span>
-              </span>
-              <span class="project-open">View project</span>
-            </button>
-
-            <button class="project-card" type="button" data-project="hokena">
-              <span class="project-thumb">
-                <img src="assets/hk-rack.jpg" alt="" />
-              </span>
-              <span class="project-meta">
-                <span class="project-name">Hokena Swim</span>
-                <span class="project-kind">Event photos, product photos, social</span>
-              </span>
-              <span class="project-open">View project</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="more-work">
-          <p class="rule-label">More from the studio</p>
-          <div class="feature">
-            <figure class="feature-item">
-              <div class="video-wrap">
-                <video controls playsinline preload="metadata" poster="assets/reel-poster.jpg">
-                  <source src="assets/reel.mp4" type="video/mp4" />
-                  Your browser can't play this video.
-                </video>
-              </div>
-              <figcaption>
-                <span class="work-tag">Video</span>
-                <span class="feature-title">Surf film night, Encinitas</span>
-                <p>An evening event for a local shop, shot and cut as a social reel.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="feature-item">
-              <div class="board-wrap">
-                <img src="assets/merit-full.jpg" alt="MERIT brand mood board, a grid of product photography and brand direction" />
-              </div>
-              <figcaption>
-                <span class="work-tag">Design</span>
-                <span class="feature-title">MERIT brand study</span>
-                <p>A look and feel board we put together for a clean, minimal beauty brand.</p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container">
-      <div class="panel">
-        <p class="eyebrow">How we're different</p>
-        <div class="slider">
-          <button class="slider-arrow" id="diffPrev" aria-label="Previous">&#8592;</button>
-          <p class="slider-text" id="diffText">Small and personal. You talk to the people actually doing the work.</p>
-          <button class="slider-arrow" id="diffNext" aria-label="Next">&#8594;</button>
-        </div>
-        <div class="slider-dots" id="diffDots"></div>
-      </div>
-    </section>
-
-    <section id="about" class="section container">
-      <div class="panel">
-        <div class="about-grid">
-          <div class="about-photo placeholder"><span>Ava &amp; Amy</span></div>
-          <div class="about-text">
-            <p class="eyebrow">Who we are</p>
-            <h2>San Diego locals who love making things.</h2>
-            <p>A² Studios is Ava and Amy. We started it because local businesses deserve work that looks like them, not like a template. We do the making and the planning, so you are not chasing separate freelancers to get one thing out the door.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section container">
-      <div class="panel contact">
-        <p class="eyebrow">Let's talk</p>
-        <h2>Tell us about<br />your business.</h2>
-
-        <form class="contact-form" action="mailto:hello@yourdomain.com" method="post" enctype="text/plain">
-          <div class="form-row">
-            <label>
-              Name
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" required />
-            </label>
-          </div>
-          <label>
-            Business name
-            <input type="text" name="business" />
-          </label>
-          <label>
-            What do you need help with?
-            <textarea name="message" rows="4" required></textarea>
-          </label>
-          <button type="submit" class="btn">Send message</button>
-        </form>
-
-        <p class="contact-alt">Or reach us at <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a> and on Instagram at <a href="#">@a2studios</a></p>
-      </div>
-    </section>
-
-  </main>
-
-
-  <div class="modal" data-modal="sweet-wheels" hidden>
-    <div class="modal-scrim" data-close></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="projectTitle">
-      <button class="modal-close" type="button" data-close aria-label="Close project">&#215;</button>
-
-      <header class="modal-head">
-        <p class="rule-label">Project</p>
-        <h2 id="projectTitle">Sweet Wheels</h2>
-
-        <dl class="modal-meta">
-          <div>
-            <dt>Client</dt>
-            <dd>Sweet Wheels Ice Cream</dd>
-          </div>
-          <div>
-            <dt>Where</dt>
-            <dd>Fairfield County, CT</dd>
-          </div>
-          <div>
-            <dt>Scope</dt>
-            <dd>Logo, colors, and the truck design</dd>
-          </div>
-        </dl>
-      </header>
-
-      <section class="results" aria-label="Results">
-        <p class="results-label">What came of it</p>
-        <ol class="results-figures">
-          <li>
-            <span class="results-num">1</span>
-            <span class="results-note">Name turned into a logo, a set of colors, and a truck design</span>
-          </li>
-          <li>
-            <span class="results-num">5</span>
-            <span class="results-note">Colors chosen once and used on every part of the truck</span>
-          </li>
-          <li>
-            <span class="results-num">63</span>
-            <span class="results-note">Likes and comments on the launch post, mostly from locals</span>
-          </li>
-          <li>
-            <span class="results-num">$35K+</span>
-            <span class="results-note">First-season sales for a business that started as a name and an idea</span>
-          </li>
-        </ol>
-        <p class="results-source">Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</p>
-      </section>
-
-      <div class="modal-body">
-        <p class="modal-lede">The owner came to us with a name and a picture in her head of what this truck should feel like. We worked closely with her on all of it: the logo, the colors, and the truck itself, until it looked like the business she had been picturing. It is on the road now.</p>
-        <ul class="modal-tags">
-          <li>Logo design</li>
-          <li>Colors</li>
-          <li>Truck design</li>
-          <li>Design previews</li>
-          <li>Launch photos</li>
-        </ul>
+  <!-- 1. One shoot -->
+  <section class="scene" id="shoot" aria-label="One shoot becomes a month of content">
+    <div class="pin">
+      <div class="rcpt" id="rcpt" aria-hidden="true">
+        <div class="lg">A²</div>
+        <small>Sample order · one shoot</small>
+        <div class="r"><span>Shoot day</span><span>1</span></div>
+        <div class="r"><span>Feed posts</span><span>12</span></div>
+        <div class="r"><span>Stories</span><span>20</span></div>
+        <div class="r"><span>Flyer</span><span>1</span></div>
+        <div class="r"><span>Website photos</span><span>1 set</span></div>
+        <div class="r"><span>Emails</span><span>4</span></div>
+        <div class="r"><span>Billboard</span><span>1</span></div>
+        <a class="btn red" href="order.html" tabindex="-1">Build your own order &rarr;</a>
       </div>
 
-      <figure class="modal-figure modal-figure--hero">
-        <img src="assets/sw-logo.jpg" alt="Sweet Wheels logo, a mermaid riding a bicycle inside a circular badge" />
-      </figure>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="orbit" id="orbit">
+          <div class="it hero-photo" id="heroPhoto"><img src="assets/shoot/jen04829.jpg" alt="" style="object-position:center 28%"><span>One afternoon at the beach</span></div>
+          <div class="it phone post"><img src="assets/shoot/jen04682.jpg" alt=""><div class="cap"><b>yourshop</b> New boards just came in. Come try one this weekend.</div><div class="lbl">Feed post</div></div>
+          <div class="it phone story"><img src="assets/shoot/jen04653.jpg" alt=""><i class="bar"></i><b>Golden<br>hour</b><div class="lbl">Story</div></div>
+          <div class="it flyer"><img src="assets/shoot/jen04692-2.jpg" alt="" style="object-position:center 40%"><h4>New boards.<br>Saturday.</h4><p>Free demo, 4 to 7pm</p><div class="lbl">Flyer</div></div>
+          <div class="it web"><div class="site"><div class="nav"><span>YOUR SHOP</span><span>Shop · Lessons · Visit</span></div><div class="hero"><img src="assets/shoot/jen04837.jpg" alt="" style="object-position:center 35%"><b>Golden hour,<br>every day.</b></div></div><div class="lbl">Website</div></div>
+          <div class="it mail"><img src="assets/shoot/jen04805.jpg" alt=""><div><b>The orange one's back.</b></div><div>Saturday demo, 4 to 7</div><div>What we saw at sunset</div><div class="lbl">Email</div></div>
+          <div class="it board"><img src="assets/shoot/jen04963.jpg" alt="" style="object-position:center 45%"><b>Out<br>now.</b><div class="lbl">Billboard</div></div>
+        </div>
+      </div>
 
-      <figure class="modal-figure modal-figure--flat">
-        <img src="assets/sw-palette.jpg" alt="Sweet Wheels brand color palette" />
-        <figcaption>The colors, chosen to go with the logo and used on everything after it.</figcaption>
-      </figure>
-
-      <figure class="modal-figure">
-        <img src="assets/sw-final-side.jpg" alt="The finished Sweet Wheels truck, side view with the mermaid artwork and wave graphics" />
-      </figure>
-
-      <figure class="modal-figure">
-        <img src="assets/sw-final-owner.jpg" alt="The owner of Sweet Wheels leaning out the service window of the finished truck" />
-        <figcaption>The owner on opening day.</figcaption>
-      </figure>
-
-      <figure class="modal-figure modal-figure--post">
-        <img src="assets/sw-final-rear.jpg" alt="Instagram post showing the back of the Sweet Wheels truck with the full badge" />
-        <figcaption>Her launch post, May 2026.</figcaption>
-      </figure>
-
+      <div class="words">
+        <div id="w0"><h1 class="big">We shoot once.</h1><p>Photos, video, websites and a marketing plan for San Diego businesses.</p></div>
+        <div id="w1"><h2 class="big">You post all month.</h2><p>Posts, stories, a flyer, your website, emails, even a billboard. All from that one afternoon.</p></div>
+        <div id="w2"><h2 class="big">Here's what that looks like.</h2><p>A sample order. Yours is built around your business.</p></div>
+      </div>
+      <div class="cue" id="cue">Scroll</div>
     </div>
-  </div>
+  </section>
 
-  <div class="modal" data-modal="hokena" hidden>
-    <div class="modal-scrim" data-close></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="hokenaTitle">
-      <button class="modal-close" type="button" data-close aria-label="Close project">&#215;</button>
-
-      <header class="modal-head">
-        <p class="rule-label">Project</p>
-        <h2 id="hokenaTitle">Hokena Swim</h2>
-
-        <dl class="modal-meta">
-          <div>
-            <dt>Client</dt>
-            <dd>Hokena Swim, small batch swimwear</dd>
-          </div>
-          <div>
-            <dt>Where</dt>
-            <dd>Coachella Valley and Point Loma</dd>
-          </div>
-          <div>
-            <dt>Scope</dt>
-            <dd>Event and product photography, social</dd>
-          </div>
-        </dl>
-      </header>
-
-      <section class="results" aria-label="Results">
-        <p class="results-label">What came of it</p>
-        <ol class="results-figures">
-          <li>
-            <span class="results-num">2</span>
-            <span class="results-note">Events shot in one season, Reset Festival in the Coachella Valley and a wellness morning at Moniker General in Liberty Station</span>
-          </li>
-          <li>
-            <span class="results-num">3</span>
-            <span class="results-note">Kinds of photos from each day: the suits, the booth, and the people who came</span>
-          </li>
-          <li>
-            <span class="results-num">1</span>
-            <span class="results-note">Library of photos to post from all year, shot over two days</span>
-          </li>
-          <li>
-            <span class="results-num">5%</span>
-            <span class="results-note">Of every sale goes to Surfrider San Diego or the Humane Society, and the booth photos put that where people read it first</span>
-          </li>
-        </ol>
-      </section>
-
-      <div class="modal-body">
-        <p class="modal-lede">Hokena makes swimwear by hand in San Diego, in small runs, on recycled fabric. We went where their customers already were and shot two days of it: the suits on people, the booth as it actually looked, and the crowd around it. They walked away with photos for the shop, for the feed, and for the next market they apply to.</p>
-        <ul class="modal-tags">
-          <li>Event photography</li>
-          <li>Product photos</li>
-          <li>Social content</li>
-        </ul>
-      </div>
-
-      <figure class="modal-figure modal-figure--hero">
-        <img src="assets/hk-product.jpg" alt="Hokena Swim orchid print bikini photographed in sunlight" />
-      </figure>
-
-      <figure class="modal-figure">
-        <img src="assets/hk-product2.jpg" alt="Hokena Swim high waist set photographed against a green hedge" />
-        <figcaption>The suits on a person, in daylight, the way someone would actually wear them.</figcaption>
-      </figure>
-
-      <figure class="modal-figure">
-        <img src="assets/hk-booth.jpg" alt="The Hokena Swim booth with hand lettered sign and gold hangers" />
-        <figcaption>Reset Festival, Coachella Valley. The hand lettered board and the gold hangers are theirs; we shot the booth as it stood.</figcaption>
-      </figure>
-
-      <figure class="modal-figure">
-        <img src="assets/hk-rack.jpg" alt="Close up of Hokena Swim suits on hangers with recycled fabric tags" />
-        <figcaption>Close enough to see the recycled fabric tags, which is the part people ask about.</figcaption>
-      </figure>
-
-      <figure class="modal-figure">
-        <img src="assets/hk-event.jpg" alt="A wellness class on the deck at Moniker General in Liberty Station" />
-        <figcaption>Moniker General, Liberty Station. A wellness morning with the brand set up alongside it.</figcaption>
-      </figure>
-
-      <figure class="modal-figure modal-figure--flat">
-        <img src="assets/hk-sign.jpg" alt="Team member holding the hand lettered Hokena Swim sign at the event" />
-      </figure>
+  <!-- 2. Real work -->
+  <section class="sec" style="padding-left:0;padding-right:0">
+    <div class="sec-head wrap">
+      <h2 class="big h2">Real work.</h2>
+      <a class="btn line arrow" href="work.html">Pull up a chair</a>
     </div>
-  </div>
-
-  <footer class="site-footer container">
-    <div class="footer-inner">
-      <span class="footer-wordmark">A² Studios</span>
-      <span>San Diego, CA · © 2026</span>
+    <div class="strip">
+      <a class="card" href="work.html#sweet-wheels"><div class="ph"><video muted loop playsinline preload="none" poster="assets/sw-final-side.jpg" data-auto src="assets/video/sweet-wheels-open.mp4"></video><span class="tag">Video</span></div><h3>Sweet Wheels</h3><p>Logo, truck, launch video</p></a>
+      <a class="card" href="work.html#hokena"><div class="ph"><img src="assets/hk-product2.jpg" alt="Hokena Swim high-waist set" loading="lazy" style="object-position:center 25%"></div><h3>Hokena Swim</h3><p>Product and event photos</p></a>
+      <a class="card" href="work.html#all"><div class="ph"><img src="assets/ring/foil-rainbow.jpg" alt="Kai Lenny foiling under a rainbow" loading="lazy" style="object-position:60% center"></div><h3>Kai Lenny</h3><p>Action photos on the water</p></a>
+      <a class="card" href="work.html#all"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/skate-ink.jpg" data-auto src="assets/video/skate-zine.mp4"></video><span class="tag">Video</span></div><h3>Street Tape 01</h3><p>Animated skate edit</p></a>
+      <a class="card" href="work.html#all"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/wreck-drone.jpg" data-auto src="assets/video/wreck-drone.mp4"></video><span class="tag">Video</span></div><h3>The wreck</h3><p>Drone video</p></a>
+      <a class="card" href="work.html#all"><div class="ph"><img src="assets/ring/ob-skater.jpg" alt="Skater on an Ocean Beach street" loading="lazy" style="object-position:center 30%"></div><h3>Ocean Beach</h3><p>Street photos</p></a>
     </div>
+  </section>
+
+  <!-- 3. For you -->
+  <section class="sec" style="padding-top:0">
+    <div class="sec-head">
+      <h2 class="big h2">What we'd<br>make for you.</h2>
+      <p class="lede muted">Pick your kind of business. Each one is a working sample you can click around in.</p>
+    </div>
+    <div class="foryou">
+      <a class="tile" href="ideas.html#clothing"><img src="assets/ideas/hw-front.jpg" alt="" loading="lazy"><div><div class="big">Clothing</div><p>A shop where the clothes swing and turn.</p></div></a>
+      <a class="tile" href="ideas.html#beauty"><img src="assets/ideas/beauty-tile.jpg" alt="" loading="lazy"><div><div class="big">Beauty</div><p>Pick a shade, the whole page changes.</p></div></a>
+      <a class="tile" href="ideas.html#cafe"><img src="assets/ideas/ob-street.jpg" alt="" loading="lazy"><div><div class="big">Cafe</div><p>Your block, your regulars, order ahead.</p></div></a>
+      <a class="tile" href="ideas.html#skate"><img src="assets/ring/skate-ink.jpg" alt="" loading="lazy"><div><div class="big">Surf + skate</div><p>Real riders, cut like a comic.</p></div></a>
+    </div>
+  </section>
+
+  <!-- 4. Three ways -->
+  <section class="sec" style="background:var(--white)">
+    <div class="sec-head">
+      <h2 class="big h2">Three ways<br>to work with us.</h2>
+    </div>
+    <div class="ways">
+      <div class="way"><span class="n">01</span><h3 class="big h3">The plan</h3><p>We learn your business and write your marketing plan: what to post, what to send, what to say, and who it's for.</p><span class="price">Quoted after a call</span></div>
+      <div class="way"><span class="n">02</span><h3 class="big h3">The build</h3><p>The shoot, the website, the logo, the flyers, the truck. Whatever the plan says you need.</p><span class="price">Quoted after a call</span></div>
+      <div class="way"><span class="n">03</span><h3 class="big h3">Monthly</h3><p>We run it for you. New photos, posts and emails every month, so you can run your business.</p><span class="price">Quoted after a call</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Proof -->
+  <section class="sec">
+    <div class="sec-head"><h2 class="big h2">What came of it.</h2></div>
+    <div class="proof">
+      <a class="pf" href="work.html#sweet-wheels">
+        <div class="ph"><img src="assets/sw-final-owner.jpg" alt="Sweet Wheels owner in the truck window" loading="lazy"></div>
+        <div class="bd"><div class="stat">$35K+</div><h3>Sweet Wheels</h3><p>First-season sales for an ice cream truck that started as a name and an idea. We made the logo, the colors and the truck.</p><small>Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</small></div>
+      </a>
+      <a class="pf" href="work.html#hokena">
+        <div class="ph"><img src="assets/hk-booth.jpg" alt="Hokena Swim booth at Reset Festival" loading="lazy"></div>
+        <div class="bd"><div class="stat">2 days</div><h3>Hokena Swim</h3><p>Two events, one library of photos they post from all year: the suits, the booth and the people who came.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="ftr">
+    <h2 class="big">Your shop<br>is next.</h2>
+    <div class="row">
+      <p class="lede" style="color:rgba(255,255,255,.75)">Tell us what you sell. We'll come back with a plan for your first month.</p>
+      <a class="btn light arrow" href="order.html">Build your order</a>
+    </div>
+    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="order.html">Order</a></span></small>
   </footer>
 
   <script>
-    const diffs = [
-      "Small and personal. You talk to the people actually doing the work.",
-      "Local roots. We know San Diego and the kinds of businesses here.",
-      "Everything in one place. The design work and the plan behind it, so you are not hiring three different people."
-    ];
-    let diffIndex = 0;
-    const diffText = document.getElementById('diffText');
-    const diffDots = document.getElementById('diffDots');
-    const diffPrev = document.getElementById('diffPrev');
-    const diffNext = document.getElementById('diffNext');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 
-    function renderDots() {
-      diffDots.innerHTML = '';
-      diffs.forEach((_, i) => {
-        const dot = document.createElement('span');
-        dot.className = 'slider-dot' + (i === diffIndex ? ' is-active' : '');
-        dot.addEventListener('click', () => { diffIndex = i; update(); });
-        diffDots.appendChild(dot);
+    // ----- header: light on the dark scene, solid after it -----
+    const hdr = document.getElementById('hdr');
+    const shoot = document.getElementById('shoot');
+
+    // ----- One shoot scene -----
+    const stage = document.getElementById('stage');
+    const heroPhoto = document.getElementById('heroPhoto');
+    const items = [...document.querySelectorAll('.orbit .it')].slice(1);
+    const words = ['w0','w1','w2'].map(id => document.getElementById(id));
+    const rcpt = document.getElementById('rcpt');
+    const cue = document.getElementById('cue');
+    let small = false;
+
+    function fit() {
+      const w = innerWidth, h = innerHeight;
+      small = w < 760;
+      const k = small ? Math.min(w / 700, h / 1000) : Math.min(w / 1280, h / 900) * .92;
+      stage.style.transform = `scale(${k})`;
+      stage.style.top = small ? '40%' : '40%';
+    }
+
+    function render(p) {
+      const split = ease(cl((p - .1) / .3));
+      const orb = cl((p - .36) / .44);
+      const rec = ease(cl((p - .8) / .16));
+      heroPhoto.style.transform = `translateZ(${split * -380}px) scale(${1 - split * .3})`;
+      heroPhoto.style.opacity = (1 - split * .88).toFixed(3);
+      const spin = orb * 150 - split * 20;
+      const R = small ? 330 : 480, Z = small ? 300 : 260;
+      items.forEach((el, i) => {
+        const a = (i / items.length) * Math.PI * 2 + spin * Math.PI / 180;
+        const x = Math.sin(a) * R * split, z = Math.cos(a) * Z * split - 140 * split;
+        const y = (i % 2 ? -46 : 52) * split;
+        el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${Math.sin(a) * -26}deg) scale(${.35 + .65 * split - rec * .2})`;
+        el.style.opacity = (cl(split * 1.5) * (1 - rec * .6)).toFixed(3);
       });
+      const o = [
+        1 - cl((p - .1) / .06),
+        cl((p - .28) / .06) * (1 - cl((p - .66) / .06)),
+        cl((p - .72) / .06)
+      ];
+      words.forEach((w, k) => { w.style.opacity = o[k]; w.style.transform = `translateY(${(1 - o[k]) * 16}px)`; });
+      rcpt.style.transform = `translateY(calc(${(1 - rec) * -100}% - ${(1 - rec) * 100}px))`;
+      rcpt.querySelector('a').tabIndex = rec > .9 ? 0 : -1;
+      cue.style.opacity = 1 - cl(p / .05);
     }
 
-    function update() {
-      diffText.style.opacity = 0;
-      setTimeout(() => {
-        diffText.textContent = diffs[diffIndex];
-        diffText.style.opacity = 1;
-      }, 150);
-      renderDots();
+    function onScroll() {
+      const r = shoot.getBoundingClientRect();
+      const total = shoot.offsetHeight - innerHeight;
+      const p = reduce ? 1 : cl(-r.top / total);
+      render(p);
+      hdr.classList.toggle('on-dark', r.bottom > 70);
+      hdr.classList.toggle('solid', r.bottom <= 70);
     }
+    fit(); onScroll();
+    addEventListener('resize', () => { fit(); onScroll(); });
+    addEventListener('scroll', onScroll, { passive: true });
+    window.render = render; // used for previews
 
-    diffPrev.addEventListener('click', () => {
-      diffIndex = (diffIndex - 1 + diffs.length) % diffs.length;
-      update();
-    });
-    diffNext.addEventListener('click', () => {
-      diffIndex = (diffIndex + 1) % diffs.length;
-      update();
-    });
-
-    renderDots();
-
-    const modals = {};
-    document.querySelectorAll('[data-modal]').forEach(m => { modals[m.dataset.modal] = m; });
-    let activeModal = null;
-    let lastFocus = null;
-
-    function openProject(key) {
-      const m = modals[key];
-      if (!m) return;
-      activeModal = m;
-      lastFocus = document.activeElement;
-      m.hidden = false;
-      requestAnimationFrame(() => m.classList.add('is-open'));
-      document.body.style.overflow = 'hidden';
-      m.scrollTop = 0;
-      m.querySelector('.modal-close').focus();
-    }
-
-    function closeProject() {
-      if (!activeModal) return;
-      const m = activeModal;
-      m.classList.remove('is-open');
-      document.body.style.overflow = '';
-      setTimeout(() => { m.hidden = true; }, 260);
-      if (lastFocus) lastFocus.focus();
-      activeModal = null;
-    }
-
-    document.querySelectorAll('[data-project]').forEach(btn => {
-      btn.addEventListener('click', () => openProject(btn.dataset.project));
-    });
-    document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeProject));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && activeModal) closeProject();
-    });
-
-    const capList = document.getElementById('capList');
-    const caps = capList ? Array.from(capList.children) : [];
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (caps.length && !reduceMotion) {
-      capList.classList.add('is-rotating');
-      let capIndex = 0;
-      caps[0].classList.add('is-active');
-      setInterval(() => {
-        caps[capIndex].classList.remove('is-active');
-        capIndex = (capIndex + 1) % caps.length;
-        caps[capIndex].classList.add('is-active');
-      }, 2600);
-    }
-
+    // ----- videos play only on screen -----
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
+    }), { threshold: .35 });
+    document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
   </script>
-
 </body>
 </html>
