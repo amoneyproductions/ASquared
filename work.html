@@ -3,165 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Work · A² Studios</title>
-  <meta name="description" content="Photos, video, websites and brands by A² Studios in San Diego. Sweet Wheels, Hokena Swim, Kai Lenny, Street Tape 01 and more." />
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <title>The work · A² Studios</title>
+  <meta name="description" content="Photos, video, brands and websites by A² Studios in San Diego: Sweet Wheels, Hokena Swim, Kai Lenny, Street Tape 01 and more." />
+  <link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css" />
   <style>
-    /* ---------- Desk scene ---------- */
-    #desk { height: 520vh; background: #2a1f17; color: var(--white); }
-    .view { position: absolute; inset: 0; overflow: hidden; }
-    .table { position: absolute; left: 0; top: 0; width: 2600px; height: 1700px; transform-origin: 0 0; will-change: transform;
-      background:
-        radial-gradient(120% 80% at 18% 10%, rgba(255,214,160,.36), rgba(255,214,160,0) 55%),
-        radial-gradient(100% 100% at 85% 95%, rgba(0,0,0,.35), rgba(0,0,0,0) 60%),
-        repeating-linear-gradient(92deg, rgba(90,58,34,0) 0 18px, rgba(90,58,34,.10) 18px 19px, rgba(90,58,34,0) 19px 46px, rgba(60,36,20,.12) 46px 48px),
-        repeating-linear-gradient(91deg, #b98a5e 0 140px, #b0815a 140px 260px, #c19468 260px 420px, #ad7d55 420px 520px); }
-    .grain { position: absolute; inset: 0; opacity: .28; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    .o { position: absolute; filter: drop-shadow(18px 26px 18px rgba(30,15,5,.45)) drop-shadow(4px 6px 3px rgba(30,15,5,.35)); }
-    .print { background: #fbfaf6; padding: 14px 14px 46px; }
-    .print img { width: 100%; height: 100%; object-fit: cover; }
-    .print span { position: absolute; left: 16px; bottom: 13px; font-weight: 600; font-size: 17px; color: #333; }
-    .laptop { width: 820px; }
-    .lid { background: #1d1d1f; border-radius: 22px 22px 6px 6px; padding: 24px 24px 28px; }
-    .lid img { width: 100%; border-radius: 4px; }
-    .base { height: 340px; margin-top: 6px; border-radius: 6px 6px 26px 26px; background: linear-gradient(#c9cbcf, #b6b8bd); position: relative; }
-    .keys { position: absolute; left: 70px; right: 70px; top: 28px; height: 180px; border-radius: 8px; background-color: #2b2b2e; background-image: repeating-linear-gradient(90deg, #3a3a3e 0 54px, #2b2b2e 54px 58px), repeating-linear-gradient(0deg, #3a3a3e 0 40px, #2b2b2e 40px 44px); background-blend-mode: darken; }
-    .pad { position: absolute; left: 270px; right: 270px; top: 228px; height: 96px; border-radius: 12px; background: #bfc1c6; }
-    .dphone { width: 300px; height: 620px; border-radius: 52px; background: #111; padding: 14px; }
-    .dphone video, .dphone img { width: 100%; height: 100%; object-fit: cover; border-radius: 40px; }
-    .cup { width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, #3b2416 0 36%, #5b3a24 37% 40%, #f4efe6 41% 52%, #e8e1d4 53% 60%, #fff 61%); }
-    .cup::after { content: ""; position: absolute; right: -60px; top: 95px; width: 80px; height: 60px; border-radius: 0 40px 40px 0; border: 16px solid #f4efe6; border-left: 0; }
-    .sheet { width: 640px; height: 820px; background: #f6f4ee; padding: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: start; }
-    .sheet img { width: 100%; height: 150px; object-fit: cover; }
-    .sheet h6 { grid-column: 1 / -1; margin: 0 0 6px; font-family: var(--display); font-stretch: 110%; font-weight: 800; font-size: 22px; color: #222; }
-    .printer { width: 420px; height: 240px; border-radius: 26px; background: linear-gradient(#f2f1ee, #d9d7d2); }
-    .printer::before { content: ""; position: absolute; left: 40px; right: 40px; top: 34px; height: 14px; border-radius: 8px; background: #222; }
-    .paper { position: absolute; left: 58px; width: 304px; top: 41px; height: 0; background: #fff; color: #222; padding: 0 20px; overflow: hidden; font-size: 17px; line-height: 1.5; }
-    .paper b { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; margin: 18px 0 6px; }
-    .paper .r { display: flex; justify-content: space-between; border-bottom: 1px dashed #bbb; padding: 5px 0; }
-    .sand { position: absolute; inset: 0; pointer-events: none; opacity: .55; background: radial-gradient(#e6cf9c 1px, transparent 1.6px) 0 0 / 23px 29px, radial-gradient(#d9bd84 1px, transparent 1.5px) 7px 11px / 31px 37px; -webkit-mask: radial-gradient(40% 30% at 92% 12%, #000, transparent 70%); mask: radial-gradient(40% 30% at 92% 12%, #000, transparent 70%); }
-    .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(20deg, rgba(20,10,4,.74) 0%, rgba(20,10,4,.35) 34%, rgba(20,10,4,0) 58%), linear-gradient(180deg, rgba(20,10,4,.4), rgba(20,10,4,0) 16%); }
-    .dcap { position: absolute; left: var(--pad); bottom: clamp(30px, 6vh, 56px); max-width: 560px; opacity: 0; }
-    .dcap .big { font-size: clamp(40px, 5.4vw, 72px); text-shadow: 0 4px 30px rgba(0,0,0,.4); }
-    .dcap p { margin: 12px 0 0; font-size: clamp(16px, 1.4vw, 19px); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
-    .dcap .btn { margin-top: 18px; }
-    .count { position: absolute; right: var(--pad); bottom: clamp(30px, 6vh, 56px); font-weight: 700; font-size: 14px; opacity: .8; }
+    .head { padding: clamp(110px, 13vw, 170px) var(--pad) 0; }
+    .head .top { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
+    .head h1 { font-size: clamp(80px, 15vw, 230px); }
+    .head p { margin: 0 0 14px; }
 
-    /* ---------- Everything grid ---------- */
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .gi { position: relative; margin: 0; cursor: pointer; }
-    .gi .ph { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #ddd; }
-    .gi img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .gi:hover img { transform: scale(1.03); }
-    .gi figcaption { padding-top: 10px; }
-    .gi b { display: block; font-size: 17px; }
-    .gi span { color: var(--muted); font-size: 14px; }
-    .spec { position: absolute; top: 12px; right: 12px; background: var(--maroon); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; }
+    /* contents */
+    .toc { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; border-top: 1px solid var(--ink); }
+    .toc li { border-bottom: 1px solid var(--line); }
+    .toc button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 60px 1fr 1fr 80px; gap: 20px; align-items: baseline; padding: 14px 0; transition: padding .3s, color .2s; }
+    .toc button:hover, .toc button:focus-visible { padding-left: 10px; color: var(--maroon); }
+    .toc .n { font-size: 11px; letter-spacing: .14em; font-weight: 500; }
+    .toc .mast { font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+    .toc .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+    .toc .v { text-align: right; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+    .peek { position: fixed; z-index: 40; width: 260px; aspect-ratio: 4/5; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.96); transition: opacity .25s, transform .25s; box-shadow: 0 24px 40px -20px rgba(0,0,0,.5); background: var(--fog-2) center/cover no-repeat; }
+    .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-    /* ---------- Case studies ---------- */
-    .case { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: start; padding-top: clamp(60px, 8vw, 110px); border-top: 2px solid var(--ink); margin-top: clamp(60px, 8vw, 110px); }
-    .case .meta { display: grid; gap: 4px; margin: 20px 0 28px; font-size: 15px; }
-    .case .meta b { display: inline-block; width: 70px; color: var(--muted); font-weight: 600; }
-    .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 22px; }
-    .nums div { background: var(--paper); padding: 18px; }
-    .nums strong { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 3.6vw, 52px); line-height: .9; color: var(--maroon); }
-    .nums span { font-size: 14px; color: #3d3a36; }
-    .case small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 22px; }
-    .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .pics figure { margin: 0; }
-    .pics .wide { grid-column: 1 / -1; }
-    .pics img, .pics video { width: 100%; object-fit: cover; }
-    .pics figcaption { font-size: 13px; color: var(--muted); padding-top: 6px; }
+    /* grid */
+    .grid { columns: 3; column-gap: clamp(16px, 2.2vw, 32px); }
+    .grid .fig { break-inside: avoid; margin-bottom: clamp(28px, 3.4vw, 48px); cursor: pointer; display: block; }
+    .grid .fig:focus-visible { outline: 2px solid var(--maroon); outline-offset: 6px; }
+    .grid .fig .ttl { font-family: var(--mast); font-variation-settings: 'opsz' 96; font-size: clamp(24px, 2vw, 30px); line-height: 1; margin: 12px 0 0; }
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-      .case { grid-template-columns: 1fr; }
+    /* case studies */
+    .case { padding-top: clamp(80px, 10vw, 150px); }
+    .case .lead { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+    .case h2 { font-size: clamp(60px, 9vw, 140px); margin: 0 0 30px; }
+    .case .big { font-size: clamp(100px, 13vw, 200px); margin: 14px 0 30px; }
+    .case .big span { color: var(--maroon); }
+    .case p { margin: 0 0 14px; max-width: 48ch; font-size: 17px; }
+    .case .fine { font-size: 12px; color: var(--muted); max-width: 54ch; }
+    .case .data { margin-bottom: 34px; }
+    .case .pics { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(16px, 2.2vw, 32px); margin-top: clamp(48px, 6vw, 90px); align-items: start; }
+    .case .pics .fig { cursor: pointer; }
+    .w3 { grid-column: span 3; } .w7 { grid-column: span 7; } .w5 { grid-column: span 5; } .w4 { grid-column: span 4; } .w6 { grid-column: span 6; } .w8 { grid-column: span 8; } .w12 { grid-column: span 12; }
+    .r43 .ph { aspect-ratio: 4/3; } .r45 .ph { aspect-ratio: 4/5; } .r11 .ph { aspect-ratio: 1; } .r169 .ph { aspect-ratio: 16/9; } .r34 .ph { aspect-ratio: 3/4; }
+
+    @media (max-width: 1000px) {
+      .head .top, .case .lead { grid-template-columns: 1fr; }
+      .grid { columns: 2; }
+      .peek { display: none; }
+    }
+    @media (max-width: 760px) {
+      .grid { columns: 1; }
+      .toc button { grid-template-columns: 34px 1fr auto; }
+      .toc .k { display: none; }
+      .case .pics { display: flex; flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hdr on-dark" id="hdr">
-    <a class="logo" href="index.html">A²</a>
+  <header class="hdr" id="hdr" data-always="1">
+    <a class="logo" href="index.html">A² <em>Studios</em></a>
     <nav>
       <a href="work.html" aria-current="page">Work</a>
       <a href="ideas.html">Ideas</a>
-      <a class="btn" href="order.html">Build your order</a>
+      <a class="btn" href="order.html"><span class="hide-sm">Build your&nbsp;</span>Order</a>
     </nav>
   </header>
 
-  <!-- Desk -->
-  <section class="scene" id="desk" aria-label="Our worktable">
-    <div class="pin">
-      <div class="view"><div class="table" id="table">
-        <div class="grain"></div><div class="sand"></div>
-        <div class="o laptop" style="left:770px;top:130px;transform:rotate(-2deg)"><div class="lid"><img src="assets/desk/laptop-screen.jpg" alt=""></div><div class="base"><div class="keys"></div><div class="pad"></div></div></div>
-        <div class="o print" style="left:170px;top:180px;width:380px;height:470px;transform:rotate(-8deg)"><img src="assets/ring/foil-rainbow.jpg" alt="" style="object-position:60% center"><span>Kai Lenny</span></div>
-        <div class="o print" style="left:330px;top:520px;width:340px;height:430px;transform:rotate(6deg)"><img src="assets/hk-product2.jpg" alt="" style="object-position:center 25%"><span>Hokena Swim</span></div>
-        <div class="o print" style="left:120px;top:900px;width:420px;height:330px;transform:rotate(-3deg)"><img src="assets/ring/ob-skater.jpg" alt="" style="object-position:center 30%"><span>Ocean Beach</span></div>
-        <div class="o sheet" style="left:1860px;top:140px;transform:rotate(5deg)"><h6>SWEET WHEELS / CONTACT SHEET</h6><img src="assets/sw-final-side.jpg" alt=""><img src="assets/sw-logo.jpg" alt=""><img src="assets/sw-final-owner.jpg" alt=""><img src="assets/sw-final-rear.jpg" alt=""><img src="assets/sw-palette.jpg" alt=""><img src="assets/ring/sweet-wheels-open.jpg" alt=""><img src="assets/sw-final-side.jpg" alt="" style="object-position:right"><img src="assets/sw-logo.jpg" alt="" style="object-position:left"><img src="assets/sw-final-owner.jpg" alt="" style="object-position:top"><img src="assets/sw-final-rear.jpg" alt="" style="object-position:bottom"><img src="assets/sw-palette.jpg" alt="" style="object-position:right"><img src="assets/ring/sweet-wheels-open.jpg" alt="" style="object-position:left"></div>
-        <div class="o dphone" style="left:2050px;top:1040px;transform:rotate(-12deg)"><video muted loop playsinline preload="none" poster="assets/ring/skate-ink.jpg" src="assets/video/skate-zine.mp4" id="deskVid"></video></div>
-        <div class="o cup" style="left:430px;top:1330px"></div>
-        <div class="o printer" style="left:800px;top:1330px;transform:rotate(2deg)"><div class="paper" id="paper"><b>A²</b><div class="r"><span>Marketing plan</span><span>01</span></div><div class="r"><span>Website</span><span>02</span></div><div class="r"><span>Photo + video day</span><span>03</span></div><div class="r"><span>A month of posts</span><span>04</span></div></div></div>
-      </div></div>
-      <div class="shade"></div>
-      <div class="dcap" id="d0"><h1 class="big">Pull up<br>a chair.</h1><p>This is our table. Everything on it is something we made. Keep scrolling.</p></div>
-      <div class="dcap" id="d1"><h2 class="big">Photos that<br>stop the scroll.</h2><p>Kai Lenny on the water, Hokena in the garden, Ocean Beach on a Wednesday.</p></div>
-      <div class="dcap" id="d2"><h2 class="big">Websites<br>that move.</h2><p>A shop where the suits swing and turn. Try it on the Ideas page.</p></div>
-      <div class="dcap" id="d3"><h2 class="big">A brand<br>from a name.</h2><p>Sweet Wheels: logo, colors, truck, launch. $35K+ in its first season.</p></div>
-      <div class="dcap" id="d4"><h2 class="big">Edits with<br>a point of view.</h2><p>Street Tape 01: real skaters, shot on a phone, cut like a comic.</p></div>
-      <div class="dcap" id="d5"><h2 class="big">Your order<br>prints here.</h2><p>Pick what you need. We'll take it from there.</p><a class="btn light arrow" href="order.html" tabindex="-1" id="deskBtn">Build your order</a></div>
-      <div class="count" id="count">01 / 06</div>
+  <section class="head">
+    <div class="run cap"><span>The work</span><span>Issue Nº 1 · Contents</span><span>p. 02</span></div>
+    <div class="top">
+      <h1 class="mast">The <em>work.</em></h1>
+      <p class="lede">Photos, video, brands and websites we've made for real businesses and people. Our own spec ideas are labeled. Tap anything to see it big.</p>
+    </div>
+    <ol class="toc" id="toc"></ol>
+  </section>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+
+  <section class="sec" id="all">
+    <div class="run cap"><span>Everything</span><span>Photo, video, brand</span><span id="cnt"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- Feature: Sweet Wheels -->
+  <section class="wrap case" id="sweet-wheels">
+    <div class="run cap"><span>Feature · Nº 1</span><span>Sweet Wheels Ice Cream</span><span>Fairfield County, CT</span></div>
+    <h2 class="mast rv">Sweet <em>Wheels</em></h2>
+    <div class="lead">
+      <div class="rv"><div class="frag" id="swFrag" data-src="assets/sw-final-side.jpg" data-cols="6" data-rows="4" data-ratio="1.02" role="img" aria-label="The finished Sweet Wheels truck"></div><div class="cap" style="margin-top:14px;display:flex;justify-content:space-between"><span>The finished truck</span><span class="muted">Fig. 1</span></div></div>
+      <div class="rv">
+        <div class="cap">First season sales</div>
+        <div class="num big">$35K<span>+</span></div>
+        <div class="data">
+          <div><span class="cap">Season</span><b>Jan to Aug 2026</b></div>
+          <div><span class="cap">We made</span><b>Logo, colors, truck, launch video</b></div>
+          <div><span class="cap">Launch post</span><b>63 likes and comments</b></div>
+        </div>
+        <p>The owner came to us with a name and a picture in her head of what this truck should feel like. We worked closely with her on the logo, the colors and the truck itself until it looked like the business she'd been picturing. Five colors, chosen once and used on every part of it. It's on the road now.</p>
+        <p class="fine">Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</p>
+      </div>
+    </div>
+    <div class="pics" data-gallery="0">
+      <figure class="fig w8 r169 rv" data-k="0"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/sweet-wheels-open.jpg" data-auto src="assets/video/sweet-wheels-open.mp4"></video><span class="tag">Video</span></div><figcaption><b>The launch video</b><span>Fig. 2</span></figcaption></figure>
+      <figure class="fig w4 r11 rv" data-k="2"><div class="ph"><img src="assets/sw-logo.jpg" alt="Sweet Wheels logo" loading="lazy"></div><figcaption><b>The logo</b><span>Fig. 3</span></figcaption></figure>
+      <figure class="fig w5 r45 rv" data-k="3"><div class="ph"><img src="assets/sw-final-owner.jpg" alt="The owner on opening day" loading="lazy"></div><figcaption><b>Opening day</b><span>Fig. 4</span></figcaption></figure>
+      <figure class="fig w3 rv" data-k="4"><div class="ph"><img src="assets/sw-final-rear.jpg" alt="The Sweet Wheels launch post on Instagram" loading="lazy" style="height:auto"></div><figcaption><b>The launch post</b><span>Fig. 5</span></figcaption></figure>
+      <figure class="fig w4 rv" data-k="5"><div class="ph"><img src="assets/sw-palette.jpg" alt="The Sweet Wheels color palette" loading="lazy" style="height:auto"></div><figcaption><b>The five colors</b><span>Fig. 6</span></figcaption></figure>
     </div>
   </section>
 
-  <!-- Everything -->
-  <section class="sec" id="all">
-    <div class="sec-head"><h2 class="big h2">Everything.</h2><p class="lede muted">Tap any piece to see it big. Videos play with sound.</p></div>
-    <div class="grid" id="grid"></div>
-
-    <!-- Case: Sweet Wheels -->
-    <article class="case" id="sweet-wheels">
-      <div>
-        <h2 class="big h2">Sweet Wheels</h2>
-        <div class="meta"><div><b>Client</b>Sweet Wheels Ice Cream</div><div><b>Where</b>Fairfield County, CT</div><div><b>We did</b>Logo, colors, truck design, launch video</div></div>
-        <div class="nums">
-          <div><strong>$35K+</strong><span>First-season sales for a business that started as a name and an idea</span></div>
-          <div><strong>63</strong><span>Likes and comments on the launch post, mostly from locals</span></div>
-          <div><strong>5</strong><span>Colors chosen once and used on every part of the truck</span></div>
-          <div><strong>1</strong><span>Name turned into a logo, a set of colors and a truck</span></div>
+  <!-- Feature: Hokena -->
+  <section class="wrap case" id="hokena" style="padding-bottom:clamp(90px,11vw,160px)">
+    <div class="run cap"><span>Feature · Nº 2</span><span>Hokena Swim</span><span>Coachella Valley and Point Loma</span></div>
+    <h2 class="mast rv">Hokena <em>Swim</em></h2>
+    <div class="lead">
+      <figure class="fig r45 rv" data-k="0" style="cursor:pointer"><div class="ph"><img src="assets/hk-product2.jpg" alt="Hokena Swim orchid set" style="object-position:center 25%"></div><figcaption><b>The orchid set</b><span>Fig. 7</span></figcaption></figure>
+      <div class="rv">
+        <div class="cap">Two events</div>
+        <div class="num big">2 days</div>
+        <div class="data">
+          <div><span class="cap">Events</span><b>Reset Festival, Moniker General</b></div>
+          <div><span class="cap">We shot</span><b>Suits, booth, people</b></div>
+          <div><span class="cap">Every sale</span><b>5% to Surfrider SD or the Humane Society</b></div>
         </div>
-        <small>Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</small>
-        <p>The owner came to us with a name and a picture in her head of what this truck should feel like. We worked closely with her on the logo, the colors and the truck itself until it looked like the business she'd been picturing. It's on the road now.</p>
+        <p>Hokena makes swimwear by hand in San Diego, in small runs, on recycled fabric. We went where their customers already were and shot two days of it: the suits on people, the booth as it actually looked, and the crowd around it. They came away with one library of photos to post from all year.</p>
       </div>
-      <div class="pics">
-        <figure class="wide"><video controls playsinline preload="none" poster="assets/ring/sweet-wheels-open.jpg" src="assets/video/sweet-wheels-open.mp4"></video><figcaption>The launch video.</figcaption></figure>
-        <figure><img src="assets/sw-logo.jpg" alt="Sweet Wheels logo" loading="lazy"></figure>
-        <figure><img src="assets/sw-final-owner.jpg" alt="The owner on opening day" loading="lazy"><figcaption>The owner on opening day.</figcaption></figure>
-        <figure class="wide"><img src="assets/sw-final-side.jpg" alt="The finished truck" loading="lazy"></figure>
-      </div>
-    </article>
-
-    <!-- Case: Hokena -->
-    <article class="case" id="hokena">
-      <div>
-        <h2 class="big h2">Hokena Swim</h2>
-        <div class="meta"><div><b>Client</b>Hokena Swim, small batch swimwear</div><div><b>Where</b>Coachella Valley and Point Loma</div><div><b>We did</b>Event and product photos, social</div></div>
-        <div class="nums">
-          <div><strong>2</strong><span>Events: Reset Festival and a wellness morning at Moniker General</span></div>
-          <div><strong>3</strong><span>Kinds of photos each day: the suits, the booth, the people</span></div>
-          <div><strong>1</strong><span>Library of photos to post from all year</span></div>
-          <div><strong>5%</strong><span>Of every sale goes to Surfrider San Diego or the Humane Society</span></div>
-        </div>
-        <p>Hokena makes swimwear by hand in San Diego, in small runs, on recycled fabric. We went where their customers already were and shot two days of it: the suits on people, the booth as it actually looked, and the crowd around it.</p>
-      </div>
-      <div class="pics">
-        <figure class="wide"><img src="assets/hk-product.jpg" alt="Hokena orchid print bikini" loading="lazy"></figure>
-        <figure><img src="assets/hk-booth.jpg" alt="Hokena booth at Reset Festival" loading="lazy"><figcaption>Reset Festival, Coachella Valley.</figcaption></figure>
-        <figure><img src="assets/hk-event.jpg" alt="Wellness class at Moniker General" loading="lazy"><figcaption>Moniker General, Liberty Station.</figcaption></figure>
-      </div>
-    </article>
+    </div>
+    <div class="pics" data-gallery="2">
+      <figure class="fig w7 r43 rv" data-k="2"><div class="ph"><img src="assets/hk-booth.jpg" alt="Hokena booth at Reset Festival" loading="lazy"></div><figcaption><b>Reset Festival, Coachella Valley</b><span>Fig. 8</span></figcaption></figure>
+      <figure class="fig w5 r34 rv" data-k="3"><div class="ph"><img src="assets/hk-rack.jpg" alt="Hokena suits on the rack" loading="lazy"></div><figcaption><b>The rack</b><span>Fig. 9</span></figcaption></figure>
+      <figure class="fig w5 r45 rv" data-k="1"><div class="ph"><img src="assets/hk-product.jpg" alt="Hokena orchid print bikini" loading="lazy"></div><figcaption><b>Product</b><span>Fig. 10</span></figcaption></figure>
+      <figure class="fig w7 r43 rv" data-k="4"><div class="ph"><img src="assets/hk-event.jpg" alt="Wellness class at Moniker General" loading="lazy"></div><figcaption><b>Moniker General, Liberty Station</b><span>Fig. 11</span></figcaption></figure>
+    </div>
   </section>
 
   <div class="box" id="box" role="dialog" aria-modal="true" aria-labelledby="boxName">
@@ -171,80 +144,24 @@
     <figure>
       <img id="boxImg" alt="" />
       <video id="boxVid" controls playsinline hidden></video>
-      <figcaption><div><div class="big h3" id="boxName"></div><div id="boxKind" style="color:rgba(255,255,255,.7)"></div><p class="note" id="boxNote" hidden></p></div><span class="pos" id="boxPos"></span></figcaption>
+      <figcaption><div><div class="nm" id="boxName"></div><div class="kd" id="boxKind"></div><p class="note" id="boxNote" hidden></p></div><span class="pos" id="boxPos"></span></figcaption>
     </figure>
   </div>
 
   <footer class="ftr">
-    <h2 class="big">Your shop<br>is next.</h2>
-    <div class="row">
-      <p class="lede" style="color:rgba(255,255,255,.75)">Tell us what you sell. We'll come back with a plan for your first month.</p>
-      <a class="btn light arrow" href="order.html">Build your order</a>
-    </div>
-    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="order.html">Order</a></span></small>
+    <div class="top cap"><span>A² Studios · Issue Nº 1</span><span>San Diego</span></div>
+    <h2 class="mast">Your shop <em>is next.</em></h2>
+    <div class="row"><p>Everything your business needs to get noticed.</p><a class="btn" href="order.html">Build your order <span class="arrow"></span></a></div>
+    <div class="bot cap"><span>Ava &amp; Amy · San Diego</span><nav><a href="index.html">Home</a><a href="ideas.html">Ideas</a><a href="order.html">Order</a><a href="mailto:amoneyprod@gmail.com">Email us</a></nav></div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-
-    // ---------- Desk ----------
-    // camera stops on the table: [x, y, zoom] for a 1280x800 frame
-    const STOPS = [[0,0,.48],[60,110,1.0],[497,140,.95],[1487,120,1.15],[893,633,.75],[457,960,1.2]];
-    const STOPS_SM = [[700,0,.5],[100,100,.62],[790,0,.5],[1840,60,.55],[1900,339,.62],[700,339,.62]];
-    const table = document.getElementById('table');
-    const desk = document.getElementById('desk');
-    const caps = [...document.querySelectorAll('.dcap')];
-    const paper = document.getElementById('paper');
-    const count = document.getElementById('count');
-    const vid = document.getElementById('deskVid');
-    const hdr = document.getElementById('hdr');
-
-    function render(p) {
-      const sm = innerWidth < 760;
-      const S = sm ? STOPS_SM : STOPS;
-      const fit = sm ? 1 : Math.max(innerWidth / 1280, innerHeight / 800);
-      const n = S.length - 1, f = Math.min(n - 1e-6, p * n), i = Math.floor(f), t = f - i;
-      const tt = ease(cl((t - .35) / .65));
-      const a = S[i], b = S[i + 1];
-      const x = a[0] + (b[0] - a[0]) * tt, y = a[1] + (b[1] - a[1]) * tt, s = (a[2] + (b[2] - a[2]) * tt) * fit;
-      table.style.transform = `scale(${s}) translate(${-x}px,${-y}px)`;
-      caps.forEach((c, k) => {
-        let o = 0;
-        if (k === i) o = 1 - cl((t - .2) / .15);
-        if (k === i + 1) o = cl((t - .85) / .15);
-        if (p >= .999 && k === n) o = 1;
-        c.style.opacity = o; c.style.transform = `translateY(${(1 - o) * 16}px)`;
-        c.style.pointerEvents = o > .5 ? 'auto' : 'none';
-      });
-      const cur = t > .85 ? i + 1 : i;
-      count.textContent = String(Math.min(n, cur) + 1).padStart(2, '0') + ' / ' + String(n + 1).padStart(2, '0');
-      const rp = cl((f - (n - .45)) / .4);
-      paper.style.height = (rp * 230) + 'px';
-      paper.style.top = (41 - rp * 220) + 'px';
-      document.getElementById('deskBtn').tabIndex = p > .97 ? 0 : -1;
-      if (!reduce && !document.body.classList.contains('locked')) { if (f > 3.4 && f < 4.8) vid.play().catch(() => {}); else vid.pause(); }
-    }
-    function onScroll() {
-      const r = desk.getBoundingClientRect();
-      const p = reduce ? 1 : cl(-r.top / (desk.offsetHeight - innerHeight));
-      render(p);
-      hdr.classList.toggle('on-dark', r.bottom > 70);
-      hdr.classList.toggle('solid', r.bottom <= 70);
-    }
-    onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    window.render = render;
-
-    // ---------- Everything grid + lightbox ----------
     const WORK = [
       { img: 'assets/sw-final-side.jpg', video: 'assets/video/sweet-wheels-open.mp4', name: 'Sweet Wheels', kind: 'Logo, truck, launch video', more: ['assets/sw-final-side.jpg','assets/sw-logo.jpg','assets/sw-final-owner.jpg','assets/sw-final-rear.jpg','assets/sw-palette.jpg'] },
       { img: 'assets/ring/foil-rainbow.jpg', name: 'Kai Lenny', kind: 'Action photos' },
       { img: 'assets/hk-product2.jpg', name: 'Hokena Swim', kind: 'Product and event photos', more: ['assets/hk-product.jpg','assets/hk-booth.jpg','assets/hk-rack.jpg','assets/hk-event.jpg','assets/hk-sign.jpg','assets/ideas/tri-front.jpg','assets/ideas/tri-back.jpg'] },
       { img: 'assets/ring/skate-ink.jpg', video: 'assets/video/skate-zine.mp4', name: 'Street Tape 01', kind: 'Animated skate edit' },
-      { img: 'assets/shoot/jen04829.jpg', name: 'Golden hour', kind: 'Lifestyle shoot', more: ['assets/shoot/jen04837.jpg','assets/shoot/jen04938.jpg','assets/shoot/jen04963.jpg','assets/shoot/jen04692-2.jpg'] },
       { img: 'assets/ring/wreck-drone.jpg', video: 'assets/video/wreck-drone.mp4', name: 'The wreck', kind: 'Drone video' },
       { img: 'assets/ring/ob-skater.jpg', name: 'Ocean Beach', kind: 'Street photos', more: ['assets/ring/ob-friends.jpg','assets/ring/ob-bike.jpg','assets/ideas/ob-dogs.jpg','assets/ideas/ob-grill.jpg','assets/ideas/ob-street.jpg','assets/ideas/ob-scooter.jpg'] },
       { img: 'assets/ring/skate-dna.jpg', video: 'assets/video/skate-dna.mp4', name: 'Skate DNA', kind: 'Spec campaign', spec: true, note: 'Spec work: our own campaign idea for Vans. Not made for or approved by Vans.' },
@@ -253,16 +170,45 @@
       { img: 'assets/reel-poster.jpg', video: 'assets/reel.mp4', name: 'Surf film night', kind: 'Event reel' },
       { img: 'assets/ring/film-barn.jpg', name: 'On film', kind: 'Color film photos' }
     ];
+    const pad = n => String(n).padStart(2, '0');
+
+    // contents list with a floating preview
+    const toc = document.getElementById('toc'), peek = document.getElementById('peek');
+    WORK.forEach((w, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button"><span class="n">${pad(i + 1)}</span><span class="mast">${w.name}${w.spec ? ' <em style="font-size:.5em;color:var(--maroon)">spec</em>' : ''}</span><span class="k">${w.kind}</span><span class="v">${w.video ? 'Video' : 'View'}</span></button>`;
+      const b = li.firstChild;
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('mouseenter', () => { peek.style.backgroundImage = `url(${w.img})`; peek.classList.add('on'); });
+      b.addEventListener('mouseleave', () => peek.classList.remove('on'));
+      toc.appendChild(li);
+    });
+    addEventListener('mousemove', e => { peek.style.left = (e.clientX + 170) + 'px'; peek.style.top = e.clientY + 'px'; }, { passive: true });
+
+    // grid
     const grid = document.getElementById('grid');
+    const RATIOS = ['4/5', '4/3', '3/4', '16/10', '1/1', '4/5', '16/10', '3/4', '4/3', '4/5', '3/4'];
     WORK.forEach((w, i) => {
       const f = document.createElement('figure');
-      f.className = 'gi'; f.tabIndex = 0;
-      f.innerHTML = `<div class="ph"><img src="${w.img}" alt="${w.name}, ${w.kind}" loading="lazy">${w.video ? '<span class="tag">Video</span>' : ''}${w.spec ? '<span class="spec">Spec</span>' : ''}</div><figcaption><b>${w.name}</b><span>${w.kind}</span></figcaption>`;
+      f.className = 'fig rv'; f.tabIndex = 0;
+      f.innerHTML = `<div class="ph" style="aspect-ratio:${RATIOS[i % RATIOS.length]}"><img src="${w.img}" alt="${w.name}, ${w.kind}" loading="lazy">${w.video ? '<span class="tag">Video</span>' : ''}${w.spec ? '<span class="tag spec">Spec</span>' : ''}</div><h3 class="ttl">${w.name}</h3><figcaption><b>${w.kind}</b><span>${pad(i + 1)}</span></figcaption>`;
       f.addEventListener('click', () => open(i));
       f.addEventListener('keydown', e => { if (e.key === 'Enter') open(i); });
       grid.appendChild(f);
     });
-    // flatten every item into one gallery: video first, then its extra photos
+    document.getElementById('cnt').textContent = WORK.length + ' pieces';
+    // late-added .rv blocks
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    grid.querySelectorAll('.rv').forEach(e => A2.reduce ? e.classList.add('in') : io.observe(e));
+
+    // case study photos open that project's gallery at the right photo
+    document.querySelectorAll('[data-gallery]').forEach(g => {
+      const item = +g.dataset.gallery;
+      g.querySelectorAll('.fig').forEach(f => f.addEventListener('click', () => open(item, +f.dataset.k)));
+    });
+    document.querySelector('#hokena .lead .fig').addEventListener('click', () => open(2, 0));
+
+    // lightbox: every item flattened into one gallery, video first then its photos
     const SLIDES = [];
     WORK.forEach((w, i) => {
       w.start = SLIDES.length;
@@ -283,10 +229,11 @@
       const set = SLIDES.filter(x => x.item === sl.item);
       document.getElementById('boxPos').textContent = set.length > 1 ? `${set.indexOf(sl) + 1} / ${set.length}` : '';
     }
-    function open(i) {
+    function open(i, k = 0) {
       document.querySelectorAll('video').forEach(v => { if (v !== bv) v.pause(); });
-      document.body.classList.add('locked');
-      show(WORK[i].start);
+      document.body.classList.add('locked'); peek.classList.remove('on');
+      const set = SLIDES.filter(x => x.item === i);
+      show(WORK[i].start + Math.min(k, set.length - 1));
       box.classList.add('open'); box.querySelector('.x').focus();
     }
     function close() { box.classList.remove('open'); bv.pause(); bv.removeAttribute('src'); bv.load(); document.body.classList.remove('locked'); }
@@ -302,6 +249,8 @@
       if (e.key === 'ArrowRight') show(cur + 1);
       if (e.key === 'ArrowLeft') show(cur - 1);
     });
+
+    A2.fragments(document.getElementById('swFrag'), 11);
   </script>
 </body>
 </html>

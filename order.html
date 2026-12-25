@@ -5,96 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Build your order · A² Studios</title>
   <meta name="description" content="Pick what your business needs: a marketing plan, a website, a shoot, posts, emails. A² Studios will follow up with a price." />
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css" />
   <style>
-    .order { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 96px); padding: clamp(130px, 16vw, 190px) var(--pad) clamp(90px, 10vw, 140px); align-items: start; }
-    .order .side { position: sticky; top: 120px; }
-    .order .side p { margin: 22px 0 0; }
-    .photo { margin-top: 34px; aspect-ratio: 4/3; overflow: hidden; }
-    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-    .menu { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+    .order { padding: clamp(110px, 13vw, 170px) var(--pad) clamp(90px, 10vw, 140px); }
+    .order .cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .order .side { position: sticky; top: 110px; }
+    .order h1 { font-size: clamp(64px, 8.4vw, 130px); }
+    .order .side p { margin: 26px 0 0; }
+    .photo { margin-top: 40px; }
+    .photo .ph { aspect-ratio: 4/3; }
+    .photo img { object-position: center 30%; }
+    .menu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); counter-reset: n; }
     .menu li { border-bottom: 1px solid var(--line); }
-    .menu label { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: center; padding: 20px 0; cursor: pointer; }
-    .menu input { appearance: none; width: 24px; height: 24px; margin: 0; box-shadow: inset 0 0 0 2px var(--ink); display: grid; place-items: center; cursor: pointer; }
-    .menu input:checked { background: var(--ink); }
-    .menu input:checked::after { content: ""; width: 10px; height: 5px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+    .menu label { display: grid; grid-template-columns: 40px 1fr 26px; gap: 16px; align-items: center; padding: 16px 0; cursor: pointer; transition: padding .3s; }
+    .menu label:hover { padding-left: 8px; }
+    .menu .n { font-size: 11px; letter-spacing: .14em; font-weight: 500; }
+    .menu strong { display: block; font-family: var(--mast); font-variation-settings: 'opsz' 96; font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; }
+    .menu small { color: var(--muted); font-size: 14px; }
+    .menu input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 0; box-shadow: inset 0 0 0 1px var(--ink); display: grid; place-items: center; cursor: pointer; grid-column: 3; grid-row: 1; }
+    .menu input:checked { background: var(--maroon); box-shadow: none; }
+    .menu input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--paper); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
     .menu input:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
-    .menu strong { display: block; font-size: 19px; }
-    .menu small { color: var(--muted); font-size: 15px; }
-    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
-    .fields label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+    .menu label:has(input:checked) strong { font-style: italic; color: var(--maroon); }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
+    .fields label { display: grid; gap: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
     .fields .full { grid-column: 1 / -1; }
-    .fields input, .fields textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 0; box-shadow: inset 0 0 0 1.5px var(--line); background: #fff; border-radius: 0; }
-    .fields input:focus, .fields textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--ink); }
-    .go { margin-top: 22px; }
+    .fields input, .fields textarea { font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; padding: 12px 0; border: 0; border-bottom: 1px solid var(--ink); background: transparent; border-radius: 0; color: var(--ink); resize: vertical; }
+    .fields input:focus, .fields textarea:focus { outline: none; border-bottom: 2px solid var(--maroon); }
+    .go { margin-top: 30px; }
     .go:disabled { opacity: .35; cursor: default; }
+    .go:disabled:hover { background: var(--ink); }
 
-    .rwrap { position: fixed; top: 0; left: 50%; z-index: 60; width: 360px; max-width: calc(100vw - 24px); transform: translateX(-50%); pointer-events: none; }
-    .slot { height: 12px; margin: 0 -16px; background: var(--ink); box-shadow: 0 4px 12px rgba(0,0,0,.3); position: relative; z-index: 2; }
-    .rcpt { pointer-events: auto; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.55; padding: 24px 24px 32px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); transform: translateY(-110%); visibility: hidden;
-      -webkit-mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x; mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x; }
-    .rcpt.printing { visibility: visible; animation: feed 1.8s steps(14) forwards; }
-    .rcpt.out { visibility: visible; transform: none; }
+    .rwrap { position: fixed; top: 0; left: 50%; z-index: 60; width: 380px; max-width: calc(100vw - 24px); transform: translateX(-50%); pointer-events: none; }
+    .rwrap .feed { overflow: hidden; margin: 0 18px; }
+    .rwrap .rc { width: 100%; pointer-events: auto; transform: translateY(-105%); visibility: hidden; }
+    .rwrap .rc.printing { visibility: visible; animation: feed 2s steps(16) forwards; }
+    .rwrap .rc.out { visibility: visible; transform: none; }
     @keyframes feed { to { transform: none; } }
-    .rcpt .lg { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 40px; line-height: 1; text-align: center; }
-    .rcpt .c { text-align: center; color: var(--muted); font-size: 13px; }
-    .rcpt hr { border: 0; border-top: 1px dashed #bbb; margin: 12px 0; }
-    .rcpt .r { display: flex; justify-content: space-between; gap: 12px; }
-    .rcpt .t { font-weight: 700; }
-    .rcpt .bar { height: 40px; margin: 14px 0 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px); }
-    .rcpt .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-    .rcpt .acts .btn { text-align: center; padding: 12px 10px; font-size: 15px; }
-    .rcpt .msg { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; min-height: 1em; }
+    .rc .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; font-family: var(--text); }
+    .rc .acts .btn { justify-content: center; padding: 13px 10px 12px; }
+    .rc .msg { font-size: 12px; text-align: center; margin-top: 8px; min-height: 1em; }
 
     @media (max-width: 900px) {
-      .order { grid-template-columns: 1fr; }
+      .order .cols { grid-template-columns: 1fr; }
       .order .side { position: static; }
       .fields { grid-template-columns: 1fr; }
+      .photo { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hdr solid" id="hdr">
-    <a class="logo" href="index.html">A²</a>
+  <header class="hdr" id="hdr" data-always="1">
+    <a class="logo" href="index.html">A² <em>Studios</em></a>
     <nav>
       <a href="work.html">Work</a>
       <a href="ideas.html">Ideas</a>
-      <a class="btn" href="order.html" aria-current="page">Build your order</a>
+      <a class="btn" href="order.html" aria-current="page"><span class="hide-sm">Build your&nbsp;</span>Order</a>
     </nav>
   </header>
 
   <main class="order">
-    <div class="side">
-      <h1 class="big" style="font-size:clamp(44px,5.6vw,88px)">Build your<br>order.</h1>
-      <p class="lede">Pick what you need. We'll print you a receipt, then come back with a plan and a price.</p>
-      <div class="photo"><img src="assets/shoot/jen04938.jpg" alt="Four friends on the rocks at golden hour" loading="lazy"></div>
-    </div>
-
-    <form id="form" novalidate>
-      <ul class="menu" id="menu"></ul>
-      <div class="fields">
-        <label>Your name<input name="name" autocomplete="name"></label>
-        <label>Business<input name="biz" autocomplete="organization"></label>
-        <label class="full">Anything we should know?<textarea name="note" rows="3" placeholder="What you sell, when you need it, the vibe you're going for."></textarea></label>
+    <div class="run cap"><span>Your order</span><span>Pick what you need</span><span>p. 24</span></div>
+    <div class="cols">
+      <div class="side">
+        <h1 class="mast">Build your <em>order.</em></h1>
+        <p class="lede">Check off what your business needs. We'll print you a receipt, then come back with a plan and a price.</p>
+        <figure class="fig photo"><div class="ph"><img src="assets/ring/ob-friends.jpg" alt="Friends on an Ocean Beach street" loading="lazy"></div><figcaption><b>Ocean Beach</b><span>Shot by A²</span></figcaption></figure>
       </div>
-      <button class="btn red go" id="go" type="submit" disabled>Print my receipt</button>
-    </form>
+
+      <form id="form" novalidate>
+        <ul class="menu" id="menu"></ul>
+        <div class="fields">
+          <label>Your name<input name="name" autocomplete="name"></label>
+          <label>Business<input name="biz" autocomplete="organization"></label>
+          <label class="full">Anything we should know?<textarea name="note" rows="3" placeholder="What you sell, when you need it, the feel you're going for."></textarea></label>
+        </div>
+        <button class="btn go" id="go" type="submit" disabled>Print my receipt <span class="arrow"></span></button>
+      </form>
+    </div>
   </main>
 
   <div class="rwrap" aria-live="polite">
     <div class="slot" id="slot" hidden></div>
-    <div class="rcpt" id="rcpt"></div>
+    <div class="feed"><div class="rc" id="rcpt"></div></div>
   </div>
 
   <footer class="ftr">
-    <h2 class="big">Your shop<br>is next.</h2>
-    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="index.html">Home</a></span></small>
+    <div class="top cap"><span>A² Studios · Issue Nº 1</span><span>San Diego</span></div>
+    <h2 class="mast">Your shop <em>is next.</em></h2>
+    <div class="row"><p>Everything your business needs to get noticed.</p><a class="btn" href="mailto:amoneyprod@gmail.com">Email us <span class="arrow"></span></a></div>
+    <div class="bot cap"><span>Ava &amp; Amy · San Diego</span><nav><a href="index.html">Home</a><a href="work.html">Work</a><a href="ideas.html">Ideas</a></nav></div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
-    // TODO(Ava): add the real A² email here and the Send button will open an email with the order.
+    // Orders open an email to this address.
     const EMAIL = 'amoneyprod@gmail.com';
 
     const SERVICES = [
@@ -109,12 +117,12 @@
       { name: 'Monthly posts', note: 'A month planned and posted for you' },
       { name: 'Emails', note: 'Newsletters to your customers' }
     ];
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = A2.reduce;
     const pad = n => String(n).padStart(2, '0');
     const menu = document.getElementById('menu');
     SERVICES.forEach((s, i) => {
       const li = document.createElement('li');
-      li.innerHTML = `<label><input type="checkbox" value="${i}"><span><strong>${s.name}</strong><small>${s.note}</small></span></label>`;
+      li.innerHTML = `<label><span class="n">${pad(i + 1)}</span><span><strong>${s.name}</strong><small>${s.note}</small></span><input type="checkbox" value="${i}"></label>`;
       menu.appendChild(li);
     });
     // preselect from ?want=plan etc. not needed yet
@@ -131,16 +139,17 @@
       const no = 'A2-' + String(now.getTime()).slice(-5);
       const text = `A² order ${no}\n\n${items.map(s => '- ' + s.name).join('\n')}\n\nName: ${f.get('name') || ''}\nBusiness: ${f.get('biz') || ''}\nNotes: ${f.get('note') || ''}`;
       const who = [f.get('name'), f.get('biz')].filter(Boolean).join(' · ');
+      const up = t => String(t).toUpperCase().replace(/</g, '&lt;');
       rcpt.innerHTML = `
-        <div class="lg">A²</div><div class="c">Studios · San Diego</div><hr>
-        <div class="r"><span>${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span><span>${now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span></div>
-        <div class="r"><span>Order</span><span>${no}</span></div>
-        ${who ? `<div class="r"><span>For</span><span>${who.replace(/</g, '&lt;')}</span></div>` : ''}<hr>
-        ${items.map((s, i) => `<div class="r"><span>${pad(i + 1)} ${s.name}</span><span>1</span></div>`).join('')}<hr>
-        <div class="r t"><span>Total</span><span>Quoted after a call</span></div>
-        <div class="bar" aria-hidden="true"></div><div class="c">${no}</div>
+        <div class="lg">A²</div><div class="c">STUDIOS · SAN DIEGO</div><hr>
+        <div class="r"><span>${up(now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}</span><span>${up(now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}</span></div>
+        <div class="r"><span>ORDER</span><span>${no}</span></div>
+        ${who ? `<div class="r"><span>FOR</span><span>${up(who)}</span></div>` : ''}<hr>
+        ${items.map((s, i) => `<div class="r"><span>${pad(i + 1)} ${up(s.name)}</span><span>1</span></div>`).join('')}<hr>
+        <div class="r t"><span>TOTAL</span><span>QUOTED AFTER A CALL</span></div>
+        <div class="bar" aria-hidden="true"></div><div class="c">${no}</div><div class="c" style="margin-top:6px">THANK YOU, NEIGHBOR</div>
         <div class="acts">
-          ${EMAIL ? `<a class="btn red" href="mailto:${EMAIL}?subject=${encodeURIComponent('A² order ' + no)}&body=${encodeURIComponent(text)}">Send to A²</a>` : `<button class="btn red" type="button" id="copy">Copy my order</button>`}
+          ${EMAIL ? `<a class="btn" href="mailto:${EMAIL}?subject=${encodeURIComponent('A² order ' + no)}&body=${encodeURIComponent(text)}">Send to A²</a>` : `<button class="btn" type="button" id="copy">Copy my order</button>`}
           <button class="btn line" type="button" id="closeR">Close</button>
         </div><div class="msg" id="msg"></div>`;
       rcpt.classList.remove('out', 'printing'); slot.hidden = false; void rcpt.offsetWidth;

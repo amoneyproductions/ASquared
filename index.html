@@ -3,287 +3,302 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A² Studios · We shoot once. You post all month.</title>
-  <meta name="description" content="A² Studios is a two-person marketing studio in San Diego. One shoot becomes your posts, stories, flyers, website and emails for the month." />
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <title>A² Studios · Everything your business needs to get noticed</title>
+  <meta name="description" content="A² Studios is a two-person marketing studio in San Diego. Marketing plans, websites, photo and video, logos, print and monthly posts, made for your business." />
+  <link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css" />
   <style>
-    /* ---------- One shoot scene ---------- */
-    #shoot { height: 460vh; background: radial-gradient(90% 70% at 50% 42%, #2c2824, #0e0d0c 78%); color: var(--white); }
-    #shoot .pin { display: block; }
-    .stage { position: absolute; left: 50%; top: 46%; width: 1280px; height: 800px; margin: -400px 0 0 -640px; perspective: 1600px; perspective-origin: 50% 44%; transform-origin: 50% 50%; }
-    .orbit { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; }
-    .it { position: absolute; transform-style: preserve-3d; box-shadow: 0 50px 70px -36px rgba(0,0,0,.85); will-change: transform, opacity; }
-    .it img { width: 100%; height: 100%; object-fit: cover; }
-    .it .lbl { position: absolute; left: 0; right: 0; bottom: -32px; text-align: center; font-weight: 600; font-size: 15px; color: #d9d4ca; }
-    .hero-photo { width: 560px; height: 380px; margin: -190px 0 0 -280px; background: #f7f5f0; padding: 14px 14px 44px; }
-    .hero-photo span { position: absolute; left: 16px; bottom: 12px; color: #333; font-weight: 600; font-size: 15px; }
-    .phone { background: #111; border-radius: 32px; padding: 9px; }
-    .phone img { border-radius: 24px; }
-    .post { width: 230px; height: 420px; margin: -210px 0 0 -115px; }
-    .post .cap { position: absolute; left: 9px; right: 9px; bottom: 9px; background: #fff; color: #111; border-radius: 0 0 24px 24px; padding: 8px 12px 12px; font-size: 12px; line-height: 1.35; }
-    .story { width: 220px; height: 430px; margin: -215px 0 0 -110px; }
-    .story .bar { position: absolute; left: 22px; right: 22px; top: 20px; height: 3px; background: rgba(255,255,255,.5); border-radius: 2px; }
-    .story .bar::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 60%; background: #fff; }
-    .story b { position: absolute; left: 22px; bottom: 30px; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 28px; line-height: .9; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
-    .flyer { width: 260px; height: 370px; margin: -185px 0 0 -130px; background: var(--maroon); padding: 16px; }
-    .flyer img { height: 210px; filter: grayscale(1) contrast(1.1); }
-    .flyer h4 { margin: 12px 0 0; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; line-height: .88; text-transform: uppercase; }
-    .flyer p { margin: 8px 0 0; font-size: 13px; }
-    .web { width: 440px; height: 300px; margin: -150px 0 0 -220px; background: #1d1d1f; border-radius: 14px; padding: 12px; }
-    .web .site { width: 100%; height: 100%; background: #fff; color: #111; overflow: hidden; border-radius: 4px; display: grid; grid-template-rows: auto 1fr; }
-    .web .nav { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 10px; font-weight: 700; }
-    .web .hero { position: relative; }
-    .web .hero img { height: 100%; }
-    .web .hero b { position: absolute; left: 14px; bottom: 14px; color: #fff; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: .9; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
-    .mail { width: 290px; height: 340px; margin: -170px 0 0 -145px; background: #fff; color: #111; padding: 16px; font-size: 14px; }
-    .mail img { height: 140px; margin-bottom: 10px; object-position: center 30%; }
-    .mail div { border-bottom: 1px solid #e6e2da; padding: 6px 0; }
-    .board { width: 420px; height: 240px; margin: -120px 0 0 -210px; border: 8px solid #e9e6df; }
-    .board b { position: absolute; left: 18px; bottom: 16px; color: #fff; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 40px; line-height: .88; text-transform: uppercase; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
-    .words { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(36px, 7vh, 72px); text-align: center; padding: 0 var(--pad); pointer-events: none; }
-    .words > div { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; padding: 0 var(--pad); }
-    .words .big { font-size: clamp(44px, 6.6vw, 100px); text-shadow: 0 6px 40px rgba(0,0,0,.55); }
-    .words p { margin: 14px auto 0; font-size: clamp(16px, 1.5vw, 20px); color: #d9d4ca; max-width: 46ch; }
-    .cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 13px; color: #a9a39a; letter-spacing: .04em; }
-    .rcpt { position: absolute; left: 50%; top: 84px; width: 340px; margin-left: -170px; background: #fff; color: #111; padding: 26px 24px 22px; font-size: 16px; line-height: 1.5; z-index: 5; transform: translateY(-110%); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
-      -webkit-mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x; mask: radial-gradient(circle 6px at 8px 100%, transparent 98%, #000) 0 0 / 16px 100% repeat-x; }
-    .rcpt .lg { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; line-height: 1; }
-    .rcpt small { display: block; color: var(--muted); margin: 2px 0 12px; }
-    .rcpt .r { display: flex; justify-content: space-between; border-bottom: 1px dashed #c9c4ba; padding: 4px 0; }
-    .rcpt .btn { display: block; text-align: center; margin-top: 16px; }
+    .hdr.home:not(.solid) .logo { opacity: 0; pointer-events: none; }
+    .hdr .logo { transition: opacity .3s; }
 
-    /* ---------- Work strip ---------- */
-    .strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(260px, 30vw, 440px); gap: 14px; overflow-x: auto; padding: 0 var(--pad) 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .strip::-webkit-scrollbar { display: none; }
-    .card { position: relative; scroll-snap-align: start; text-decoration: none; display: block; }
-    .card .ph { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #ddd; }
-    .card .ph img, .card .ph video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .card:hover .ph img { transform: scale(1.03); }
-    .card h3 { margin: 14px 0 2px; font-size: 20px; font-weight: 700; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    /* ---------- cover ---------- */
+    .cover { min-height: 100vh; min-height: 100svh; padding: 26px var(--pad) 30px; display: grid; grid-template-rows: auto auto 1fr auto; }
+    .cover .corners { display: flex; justify-content: space-between; }
+    .cover h1 { text-align: center; font-size: clamp(70px, 11.2vw, 168px); margin: -14px 0 18px; }
+    .cover .line { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: center; padding: 11px 0; gap: 16px; }
+    .cover .line p { margin: 0; font-size: 15px; text-align: center; }
+    .cover .body { display: grid; grid-template-columns: minmax(200px, 270px) 1fr minmax(200px, 250px); gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 4vh, 48px) 0; align-items: start; }
+    .cover .art { max-width: 700px; width: 100%; margin: 0 auto; }
+    .idx { list-style: none; margin: 14px 0 0; padding: 0; }
+    .idx li a { display: flex; align-items: baseline; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; transition: padding .3s, color .2s; }
+    .idx li:last-child a { border-bottom: 1px solid var(--line); }
+    .idx li a:hover { color: var(--maroon); padding-left: 6px; }
+    .idx b { font-weight: 500; font-size: 11px; letter-spacing: .12em; width: 22px; }
+    .idx span { flex: 1; }
+    .idx em { font-style: normal; font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+    .inside .mast { font-size: 34px; line-height: 1; margin-top: 14px; }
+    .inside p { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+    .inside a:hover .mast { color: var(--maroon); }
+    .cover .acts { display: flex; justify-content: center; align-items: center; gap: 30px; }
+    .cover .foot { display: flex; justify-content: space-between; margin-top: 18px; }
 
-    /* ---------- For you ---------- */
-    .foryou { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .tile { position: relative; display: block; text-decoration: none; color: var(--white); aspect-ratio: 3/4; overflow: hidden; background: #222; }
-    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .tile:hover img { transform: scale(1.04); }
-    .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.72)); }
-    .tile div { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; }
-    .tile .big { font-size: clamp(24px, 2.4vw, 34px); }
-    .tile p { margin: 8px 0 0; font-size: 15px; color: rgba(255,255,255,.85); }
+    /* ---------- what we do ---------- */
+    .do { list-style: none; margin: 0; padding: 0; }
+    .do li { display: grid; grid-template-columns: 60px 1.1fr 1.3fr 150px; gap: clamp(16px, 3vw, 48px); align-items: center; padding: clamp(18px, 2.4vw, 28px) 0; border-bottom: 1px solid var(--line); }
+    .do .n { font-size: 11px; letter-spacing: .14em; font-weight: 500; }
+    .do .mast { font-size: clamp(34px, 4.2vw, 62px); }
+    .do p { margin: 0; max-width: 44ch; }
+    .do .th { aspect-ratio: 4/3; overflow: hidden; background: var(--fog-2); }
+    .do .th img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+    .do li:hover .th img { filter: none; }
+    .do li:hover .mast { font-style: italic; }
 
-    /* ---------- Three ways ---------- */
-    .ways { border-top: 2px solid var(--ink); }
-    .way { display: grid; grid-template-columns: 90px 1.1fr 1.4fr auto; gap: 24px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--line); }
-    .way .n { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 22px; color: var(--maroon); }
-    .way p { margin: 0; color: #3d3a36; max-width: 46ch; }
-    .way .price { font-weight: 700; white-space: nowrap; }
+    /* ---------- selected work ---------- */
+    .sel { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(28px, 4vw, 56px) clamp(16px, 2.2vw, 32px); align-items: start; }
+    .sel .fig:nth-child(1) { grid-column: 1 / 8; } .sel .fig:nth-child(1) .ph { aspect-ratio: 4/3; }
+    .sel .fig:nth-child(2) { grid-column: 9 / 13; margin-top: 12vw; } .sel .fig:nth-child(2) .ph { aspect-ratio: 4/5; }
+    .sel .fig:nth-child(3) { grid-column: 1 / 6; } .sel .fig:nth-child(3) .ph { aspect-ratio: 4/5; }
+    .sel .fig:nth-child(4) { grid-column: 7 / 13; margin-top: 6vw; } .sel .fig:nth-child(4) .ph { aspect-ratio: 16/10; background: #111; }
+    .sel .fig:nth-child(5) { grid-column: 2 / 8; } .sel .fig:nth-child(5) .ph { aspect-ratio: 16/10; }
+    .sel .fig:nth-child(6) { grid-column: 9 / 13; margin-top: 4vw; } .sel .fig:nth-child(6) .ph { aspect-ratio: 3/4; }
+    .fig .ttl { font-family: var(--mast); font-variation-settings: 'opsz' 96; font-size: clamp(24px, 2.2vw, 32px); line-height: 1; margin: 12px 0 0; letter-spacing: -.01em; }
 
-    /* ---------- Proof ---------- */
-    .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .pf { position: relative; background: var(--white); display: grid; grid-template-rows: auto 1fr; text-decoration: none; }
-    .pf .ph { aspect-ratio: 16/10; overflow: hidden; }
-    .pf .ph img, .pf .ph video { width: 100%; height: 100%; object-fit: cover; }
-    .pf .bd { padding: 24px 24px 28px; display: grid; gap: 10px; align-content: start; }
-    .pf .stat { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: .9; color: var(--maroon); }
-    .pf h3 { margin: 0; font-size: 22px; }
-    .pf p { margin: 0; color: #3d3a36; }
-    .pf small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    /* ---------- mosaic interlude ---------- */
+    .interlude { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(30px, 5vw, 80px); align-items: end; padding: 0 var(--pad); }
+    .interlude .cv { aspect-ratio: 2/3; max-height: 92vh; width: 100%; }
+    .interlude canvas { width: 100%; height: 100%; }
+    .interlude .mast { font-size: clamp(52px, 7.4vw, 118px); }
+    .interlude .cap { margin-top: 26px; display: flex; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: 12px; }
 
-    @media (max-width: 900px) {
-      .foryou { grid-template-columns: 1fr 1fr; }
-      .way { grid-template-columns: 50px 1fr; }
-      .way p, .way .price { grid-column: 2; }
-      .proof { grid-template-columns: 1fr; }
+    /* ---------- results ---------- */
+    .spread { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+    .spread .fig .ph { aspect-ratio: 9/10; }
+    .spread .big { font-size: clamp(110px, 16vw, 236px); margin: 22px 0 34px; }
+    .spread .big span { color: var(--maroon); }
+    .spread h3 { font-size: clamp(34px, 3.4vw, 48px); margin: 46px 0 16px; }
+    .spread p { margin: 0 0 14px; max-width: 46ch; font-size: 17px; }
+    .spread .fine { font-size: 12px; color: var(--muted); max-width: 52ch; }
+    .spread2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(30px, 5vw, 80px); align-items: center; margin-top: clamp(80px, 10vw, 150px); }
+    .spread2 .big { font-size: clamp(90px, 12vw, 180px); margin: 18px 0 30px; }
+    .ht { position: relative; aspect-ratio: 4/5; cursor: pointer; }
+    .ht canvas, .ht img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: opacity .6s; }
+    .ht img { opacity: 0; }
+    .ht:hover img, .ht.on img { opacity: 1; }
+
+    /* ---------- three ways ---------- */
+    .ways { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+    .ways > div { padding: 26px clamp(18px, 2.4vw, 34px) 30px 0; display: flex; flex-direction: column; min-height: 340px; }
+    .ways > div + div { padding-left: clamp(18px, 2.4vw, 34px); border-left: 1px solid var(--line); }
+    .ways .mast.n { font-size: 84px; font-style: italic; color: var(--maroon); }
+    .ways h3 { font-size: clamp(30px, 2.8vw, 40px); margin: 28px 0 14px; }
+    .ways p { margin: 0 0 24px; max-width: 34ch; }
+    .ways .cap { margin-top: auto; }
+
+    /* ---------- ideas ---------- */
+    .ideas { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.8vw, 26px); }
+    .ideas .fig .ph { aspect-ratio: 3/4; }
+
+    /* ---------- order ---------- */
+    .ord { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+    .ord .mast { font-size: clamp(52px, 7vw, 108px); }
+    .ord p { margin: 26px 0 30px; max-width: 38ch; font-size: 18px; }
+    .printer { width: 360px; max-width: 100%; margin: 0 auto; }
+    .printer .feed { overflow: hidden; margin: 0 20px; }
+    .printer .rc { width: 100%; transform: translateY(-100%); transition: transform 2.2s steps(16); }
+    .printer.go .rc { transform: none; }
+
+    @media (max-width: 1000px) {
+      .cover .body { grid-template-columns: 1fr; }
+      .cover .art { order: -1; }
+      .inside { display: none; }
+      .do li { grid-template-columns: 40px 1fr 110px; }
+      .do p { grid-column: 2 / 4; grid-row: 2; }
+      .spread, .spread2, .ord { grid-template-columns: 1fr; }
+      .spread2 .ht { order: -1; }
+      .ideas { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .cover h1 { font-size: 19vw; margin: 34px 0 14px; }
+      .cover .corners { visibility: hidden; }
+      .cover .line .cap { display: none; }
+      .cover .acts { flex-direction: column; gap: 18px; }
+      .sel { display: flex; flex-direction: column; }
+      .sel .fig { margin-top: 0 !important; }
+      .ways { grid-template-columns: 1fr; }
+      .ways > div { min-height: 0; padding-right: 0; }
+      .ways > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .interlude { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hdr on-dark" id="hdr">
-    <a class="logo" href="index.html">A²</a>
+  <header class="hdr home" id="hdr">
+    <a class="logo" href="index.html">A² <em>Studios</em></a>
     <nav>
       <a href="work.html">Work</a>
       <a href="ideas.html">Ideas</a>
-      <a class="btn" href="order.html">Build your order</a>
+      <a class="btn" href="order.html"><span class="hide-sm">Build your&nbsp;</span>Order</a>
     </nav>
   </header>
 
-  <!-- 1. One shoot -->
-  <section class="scene" id="shoot" aria-label="One shoot becomes a month of content">
-    <div class="pin">
-      <div class="rcpt" id="rcpt" aria-hidden="true">
-        <div class="lg">A²</div>
-        <small>Sample order · one shoot</small>
-        <div class="r"><span>Shoot day</span><span>1</span></div>
-        <div class="r"><span>Feed posts</span><span>12</span></div>
-        <div class="r"><span>Stories</span><span>20</span></div>
-        <div class="r"><span>Flyer</span><span>1</span></div>
-        <div class="r"><span>Website photos</span><span>1 set</span></div>
-        <div class="r"><span>Emails</span><span>4</span></div>
-        <div class="r"><span>Billboard</span><span>1</span></div>
-        <a class="btn red" href="order.html" tabindex="-1">Build your own order &rarr;</a>
+  <!-- ================= COVER ================= -->
+  <section class="cover" aria-label="A² Studios">
+    <div class="corners cap"><span>Issue Nº 1<br>Winter 2026</span><span></span></div>
+    <div>
+      <h1 class="mast">A² <em>Studios</em></h1>
+      <div class="line"><span class="cap">A marketing studio</span><p>Everything your business needs to get noticed.</p><span class="cap">Nº 1</span></div>
+    </div>
+    <div class="body">
+      <div>
+        <div class="cap">In this issue</div>
+        <ul class="idx">
+          <li><a href="#do"><b>01</b><span>Marketing plans</span><em>p. 04</em></a></li>
+          <li><a href="#do"><b>02</b><span>Websites</span><em>p. 08</em></a></li>
+          <li><a href="#work"><b>03</b><span>Photo &amp; video</span><em>p. 12</em></a></li>
+          <li><a href="#results"><b>04</b><span>Logos &amp; brand</span><em>p. 16</em></a></li>
+          <li><a href="#do"><b>05</b><span>Print &amp; signs</span><em>p. 20</em></a></li>
+        </ul>
       </div>
+      <div class="art"><div class="frag" id="coverFrag" data-src="assets/ring/foil-rainbow.jpg" data-cols="6" data-rows="5" data-ratio=".78" role="img" aria-label="Kai Lenny foiling under a rainbow, shot by A²"></div></div>
+      <div class="inside">
+        <a href="#results"><div class="cap">Inside</div><div class="mast">A truck that <em>started as a name.</em></div><p>Sweet Wheels, from first sketch to opening day.</p></a>
+        <hr class="rule soft" style="margin:34px 0 14px">
+        <div class="cap">On the cover</div>
+        <p>Kai Lenny, Maui. Shot by A².</p>
+      </div>
+    </div>
+    <div>
+      <div class="acts"><a class="btn" href="order.html">Build your order <span class="arrow"></span></a><a class="link" href="work.html">See the work</a></div>
+      <div class="foot cap"><span>San Diego · Est. 2026</span><span>No templates</span></div>
+    </div>
+  </section>
 
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="orbit" id="orbit">
-          <div class="it hero-photo" id="heroPhoto"><img src="assets/shoot/jen04829.jpg" alt="" style="object-position:center 28%"><span>One afternoon at the beach</span></div>
-          <div class="it phone post"><img src="assets/shoot/jen04682.jpg" alt=""><div class="cap"><b>yourshop</b> New boards just came in. Come try one this weekend.</div><div class="lbl">Feed post</div></div>
-          <div class="it phone story"><img src="assets/shoot/jen04653.jpg" alt=""><i class="bar"></i><b>Golden<br>hour</b><div class="lbl">Story</div></div>
-          <div class="it flyer"><img src="assets/shoot/jen04692-2.jpg" alt="" style="object-position:center 40%"><h4>New boards.<br>Saturday.</h4><p>Free demo, 4 to 7pm</p><div class="lbl">Flyer</div></div>
-          <div class="it web"><div class="site"><div class="nav"><span>YOUR SHOP</span><span>Shop · Lessons · Visit</span></div><div class="hero"><img src="assets/shoot/jen04837.jpg" alt="" style="object-position:center 35%"><b>Golden hour,<br>every day.</b></div></div><div class="lbl">Website</div></div>
-          <div class="it mail"><img src="assets/shoot/jen04805.jpg" alt=""><div><b>The orange one's back.</b></div><div>Saturday demo, 4 to 7</div><div>What we saw at sunset</div><div class="lbl">Email</div></div>
-          <div class="it board"><img src="assets/shoot/jen04963.jpg" alt="" style="object-position:center 45%"><b>Out<br>now.</b><div class="lbl">Billboard</div></div>
+  <!-- ================= WHAT WE DO ================= -->
+  <section class="sec" id="do">
+    <div class="run cap"><span>01 · What we do</span><span>One studio, all of it</span><span>p. 04</span></div>
+    <ul class="do">
+      <li class="rv"><span class="n">01</span><h2 class="mast">Marketing plans</h2><p>We learn your business and write the plan: what to post, what to send, what to say, and who it's for.</p><div class="th"><img src="assets/sw-palette.jpg" alt="" loading="lazy"></div></li>
+      <li class="rv"><span class="n">02</span><h2 class="mast">Websites</h2><p>Designed around what you sell and easy for you to update. Sites that move, not templates.</p><div class="th"><img src="assets/ideas/hw-front.jpg" alt="" loading="lazy"></div></li>
+      <li class="rv"><span class="n">03</span><h2 class="mast">Photo &amp; video</h2><p>Your product, your people, your place. Shot on your street and cut for every screen, drone included.</p><div class="th"><img src="assets/ring/foil-rainbow.jpg" alt="" loading="lazy"></div></li>
+      <li class="rv"><span class="n">04</span><h2 class="mast">Logos &amp; brand</h2><p>One look, from the logo to the colors, that works on a cup, a truck or a phone.</p><div class="th"><img src="assets/sw-logo.jpg" alt="" loading="lazy"></div></li>
+      <li class="rv"><span class="n">05</span><h2 class="mast">Print &amp; signs</h2><p>Flyers, menus, windows and truck wraps. Anything that gets printed.</p><div class="th"><img src="assets/sw-final-side.jpg" alt="" loading="lazy"></div></li>
+      <li class="rv"><span class="n">06</span><h2 class="mast">Monthly</h2><p>We keep it going: new photos, posts and emails every month, so you can run your business.</p><div class="th"><img src="assets/ring/ob-friends.jpg" alt="" loading="lazy"></div></li>
+    </ul>
+  </section>
+
+  <!-- ================= SELECTED WORK ================= -->
+  <section class="sec" id="work" style="padding-top:0">
+    <div class="run cap"><span>02 · Selected work</span><span>Real clients, real streets</span><a class="link" href="work.html" style="font-size:11px">See all</a></div>
+    <div class="sel">
+      <a class="fig rv" href="work.html#sweet-wheels"><div class="ph"><video muted loop playsinline preload="none" poster="assets/sw-final-side.jpg" data-auto src="assets/video/sweet-wheels-open.mp4"></video><span class="tag">Video</span></div><h3 class="ttl">Sweet Wheels</h3><figcaption><b>Logo, truck, launch video</b><span>Fig. 1</span></figcaption></a>
+      <a class="fig rv" href="work.html#hokena"><div class="ph"><img src="assets/hk-product2.jpg" alt="Hokena Swim high-waist set" loading="lazy" style="object-position:center 25%"></div><h3 class="ttl">Hokena Swim</h3><figcaption><b>Product and event photos</b><span>Fig. 2</span></figcaption></a>
+      <a class="fig rv" href="work.html#all"><div class="ph"><img src="assets/ring/foil-rainbow.jpg" alt="Kai Lenny foiling under a rainbow" loading="lazy" style="object-position:60% center"></div><h3 class="ttl">Kai Lenny</h3><figcaption><b>Action photos</b><span>Fig. 3</span></figcaption></a>
+      <a class="fig rv" href="work.html#all"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/skate-ink.jpg" data-auto src="assets/video/skate-zine.mp4" style="object-fit:contain"></video><span class="tag">Video</span></div><h3 class="ttl">Street Tape 01</h3><figcaption><b>Animated skate edit</b><span>Fig. 4</span></figcaption></a>
+      <a class="fig rv" href="work.html#all"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/wreck-drone.jpg" data-auto src="assets/video/wreck-drone.mp4"></video><span class="tag">Video</span></div><h3 class="ttl">The wreck</h3><figcaption><b>Drone video</b><span>Fig. 5</span></figcaption></a>
+      <a class="fig rv" href="work.html#all"><div class="ph"><img src="assets/ring/film-barn.jpg" alt="Color film photo of a barn" loading="lazy"></div><h3 class="ttl">On film</h3><figcaption><b>Color film photos</b><span>Fig. 6</span></figcaption></a>
+    </div>
+  </section>
+
+  <!-- ================= MOSAIC INTERLUDE ================= -->
+  <section class="interlude" data-mosaic aria-label="Street photo, Ocean Beach">
+    <div class="cv rv"><canvas id="mosaic" role="img" aria-label="A skater on an Ocean Beach street, shot by A²"></canvas></div>
+    <div class="rv"><div class="mast">Shot on your street, <em>with your people.</em></div><div class="cap"><span>Ocean Beach, Wednesday</span><span>Fig. 7</span></div></div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section class="sec" id="results">
+    <div class="run cap"><span>03 · Results</span><span>Sweet Wheels · Fairfield County, CT</span><span>p. 12</span></div>
+    <div class="spread">
+      <figure class="fig rv"><div class="ph"><img src="assets/sw-final-owner.jpg" alt="The Sweet Wheels owner in the truck window on opening day" loading="lazy"></div><figcaption><b>Opening day</b><span>Fig. 8</span></figcaption></figure>
+      <div class="rv">
+        <div class="cap">First season sales</div>
+        <div class="num big">$35K<span>+</span></div>
+        <div class="data">
+          <div><span class="cap">Season</span><b>Jan to Aug 2026</b></div>
+          <div><span class="cap">We made</span><b>Logo, colors, wrap</b></div>
+          <div><span class="cap">Source</span><b>The owner</b></div>
         </div>
+        <h3 class="mast">A truck that <em>started as a name.</em></h3>
+        <p>The owner came to us with a name and a picture in her head. We made the logo, the colors and the truck. It's on the road now.</p>
+        <p class="fine">Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</p>
+        <a class="link" href="work.html#sweet-wheels">Read the whole story</a>
       </div>
-
-      <div class="words">
-        <div id="w0"><h1 class="big">We shoot once.</h1><p>Photos, video, websites and a marketing plan for San Diego businesses.</p></div>
-        <div id="w1"><h2 class="big">You post all month.</h2><p>Posts, stories, a flyer, your website, emails, even a billboard. All from that one afternoon.</p></div>
-        <div id="w2"><h2 class="big">Here's what that looks like.</h2><p>A sample order. Yours is built around your business.</p></div>
+    </div>
+    <div class="spread2">
+      <div class="rv">
+        <div class="cap">Hokena Swim · Coachella Valley and Point Loma</div>
+        <div class="num big">2 days</div>
+        <div class="data">
+          <div><span class="cap">Events</span><b>Reset Festival, Moniker General</b></div>
+          <div><span class="cap">We shot</span><b>Suits, booth, people</b></div>
+          <div><span class="cap">They got</span><b>A year of posts</b></div>
+        </div>
+        <h3 class="mast" style="font-size:clamp(30px,3vw,42px);margin:40px 0 14px">Two events, <em>one library.</em></h3>
+        <p style="margin:0 0 20px;max-width:46ch">Hokena makes swimwear by hand in San Diego. We went where their customers already were and came back with photos they post from all year.</p>
+        <a class="link" href="work.html#hokena">See the photos</a>
       </div>
-      <div class="cue" id="cue">Scroll</div>
+      <figure class="fig rv"><div class="ph ht" id="ht" tabindex="0" aria-label="Hokena Swim orchid set, printed as a halftone. Hover for full color."><canvas id="htc"></canvas><img src="assets/hk-product2.jpg" alt="Hokena Swim orchid set" loading="lazy"></div><figcaption><b>Hover for full color</b><span>Fig. 9</span></figcaption></figure>
     </div>
   </section>
 
-  <!-- 2. Real work -->
-  <section class="sec" style="padding-left:0;padding-right:0">
-    <div class="sec-head wrap">
-      <h2 class="big h2">Real work.</h2>
-      <a class="btn line arrow" href="work.html">Pull up a chair</a>
-    </div>
-    <div class="strip">
-      <a class="card" href="work.html#sweet-wheels"><div class="ph"><video muted loop playsinline preload="none" poster="assets/sw-final-side.jpg" data-auto src="assets/video/sweet-wheels-open.mp4"></video><span class="tag">Video</span></div><h3>Sweet Wheels</h3><p>Logo, truck, launch video</p></a>
-      <a class="card" href="work.html#hokena"><div class="ph"><img src="assets/hk-product2.jpg" alt="Hokena Swim high-waist set" loading="lazy" style="object-position:center 25%"></div><h3>Hokena Swim</h3><p>Product and event photos</p></a>
-      <a class="card" href="work.html#all"><div class="ph"><img src="assets/ring/foil-rainbow.jpg" alt="Kai Lenny foiling under a rainbow" loading="lazy" style="object-position:60% center"></div><h3>Kai Lenny</h3><p>Action photos on the water</p></a>
-      <a class="card" href="work.html#all"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/skate-ink.jpg" data-auto src="assets/video/skate-zine.mp4"></video><span class="tag">Video</span></div><h3>Street Tape 01</h3><p>Animated skate edit</p></a>
-      <a class="card" href="work.html#all"><div class="ph"><video muted loop playsinline preload="none" poster="assets/ring/wreck-drone.jpg" data-auto src="assets/video/wreck-drone.mp4"></video><span class="tag">Video</span></div><h3>The wreck</h3><p>Drone video</p></a>
-      <a class="card" href="work.html#all"><div class="ph"><img src="assets/ring/ob-skater.jpg" alt="Skater on an Ocean Beach street" loading="lazy" style="object-position:center 30%"></div><h3>Ocean Beach</h3><p>Street photos</p></a>
-    </div>
-  </section>
-
-  <!-- 3. For you -->
+  <!-- ================= THREE WAYS ================= -->
   <section class="sec" style="padding-top:0">
-    <div class="sec-head">
-      <h2 class="big h2">What we'd<br>make for you.</h2>
-      <p class="lede muted">Pick your kind of business. Each one is a working sample you can click around in.</p>
-    </div>
-    <div class="foryou">
-      <a class="tile" href="ideas.html#clothing"><img src="assets/ideas/hw-front.jpg" alt="" loading="lazy"><div><div class="big">Clothing</div><p>A shop where the clothes swing and turn.</p></div></a>
-      <a class="tile" href="ideas.html#beauty"><img src="assets/ideas/beauty-tile.jpg" alt="" loading="lazy"><div><div class="big">Beauty</div><p>Pick a shade, the whole page changes.</p></div></a>
-      <a class="tile" href="ideas.html#cafe"><img src="assets/ideas/ob-street.jpg" alt="" loading="lazy"><div><div class="big">Cafe</div><p>Your block, your regulars, order ahead.</p></div></a>
-      <a class="tile" href="ideas.html#skate"><img src="assets/ring/skate-ink.jpg" alt="" loading="lazy"><div><div class="big">Surf + skate</div><p>Real riders, cut like a comic.</p></div></a>
-    </div>
-  </section>
-
-  <!-- 4. Three ways -->
-  <section class="sec" style="background:var(--white)">
-    <div class="sec-head">
-      <h2 class="big h2">Three ways<br>to work with us.</h2>
-    </div>
+    <div class="run cap"><span>04 · How we work</span><span>Three ways in</span><span>p. 20</span></div>
     <div class="ways">
-      <div class="way"><span class="n">01</span><h3 class="big h3">The plan</h3><p>We learn your business and write your marketing plan: what to post, what to send, what to say, and who it's for.</p><span class="price">Quoted after a call</span></div>
-      <div class="way"><span class="n">02</span><h3 class="big h3">The build</h3><p>The shoot, the website, the logo, the flyers, the truck. Whatever the plan says you need.</p><span class="price">Quoted after a call</span></div>
-      <div class="way"><span class="n">03</span><h3 class="big h3">Monthly</h3><p>We run it for you. New photos, posts and emails every month, so you can run your business.</p><span class="price">Quoted after a call</span></div>
+      <div class="rv"><div class="mast n">i.</div><h3 class="mast">The plan</h3><p>We learn your business and write your marketing plan: what to post, what to send, what to say, and who it's for.</p><span class="cap">Quoted after a call</span></div>
+      <div class="rv"><div class="mast n">ii.</div><h3 class="mast">The build</h3><p>The shoot, the website, the logo, the flyers, the truck. Whatever the plan says you need.</p><span class="cap">Quoted after a call</span></div>
+      <div class="rv"><div class="mast n">iii.</div><h3 class="mast">Monthly</h3><p>We run it for you. New photos, posts and emails every month, so you can run your business.</p><span class="cap">Quoted after a call</span></div>
     </div>
   </section>
 
-  <!-- 5. Proof -->
-  <section class="sec">
-    <div class="sec-head"><h2 class="big h2">What came of it.</h2></div>
-    <div class="proof">
-      <a class="pf" href="work.html#sweet-wheels">
-        <div class="ph"><img src="assets/sw-final-owner.jpg" alt="Sweet Wheels owner in the truck window" loading="lazy"></div>
-        <div class="bd"><div class="stat">$35K+</div><h3>Sweet Wheels</h3><p>First-season sales for an ice cream truck that started as a name and an idea. We made the logo, the colors and the truck.</p><small>Sales figure shared by the owner, covering the first season, January to August 2026. We handled the brand and the wrap, not the day to day running of the business.</small></div>
-      </a>
-      <a class="pf" href="work.html#hokena">
-        <div class="ph"><img src="assets/hk-booth.jpg" alt="Hokena Swim booth at Reset Festival" loading="lazy"></div>
-        <div class="bd"><div class="stat">2 days</div><h3>Hokena Swim</h3><p>Two events, one library of photos they post from all year: the suits, the booth and the people who came.</p></div>
-      </a>
+  <!-- ================= IDEAS ================= -->
+  <section class="sec" style="padding-top:0">
+    <div class="run cap"><span>05 · Ideas</span><span>What we'd make for you</span><a class="link" href="ideas.html" style="font-size:11px">Open all</a></div>
+    <p class="lede" style="margin:-20px 0 40px">Pick your kind of business. Each one is a working sample you can click around in.</p>
+    <div class="ideas">
+      <a class="fig rv" href="ideas.html#clothing"><div class="ph"><img src="assets/ideas/hw-front.jpg" alt="" loading="lazy"><span class="tag">Sample</span></div><h3 class="ttl">Clothing</h3><figcaption><b>The clothes swing and turn</b><span>i.</span></figcaption></a>
+      <a class="fig rv" href="ideas.html#beauty"><div class="ph"><img src="assets/ideas/beauty-tile.jpg" alt="" loading="lazy"><span class="tag">Sample</span></div><h3 class="ttl">Beauty</h3><figcaption><b>Pick a shade, the page changes</b><span>ii.</span></figcaption></a>
+      <a class="fig rv" href="ideas.html#cafe"><div class="ph"><img src="assets/ideas/ob-street.jpg" alt="" loading="lazy"><span class="tag">Sample</span></div><h3 class="ttl">Cafe</h3><figcaption><b>Your block, order ahead</b><span>iii.</span></figcaption></a>
+      <a class="fig rv" href="ideas.html#skate"><div class="ph"><img src="assets/ring/skate-ink.jpg" alt="" loading="lazy"><span class="tag">Sample</span></div><h3 class="ttl">Surf &amp; skate</h3><figcaption><b>Real riders, cut like a comic</b><span>iv.</span></figcaption></a>
+    </div>
+  </section>
+
+  <!-- ================= ORDER ================= -->
+  <section class="sec" style="padding-top:0">
+    <div class="run cap"><span>06 · Your order</span><span>Pick what you need</span><span>p. 24</span></div>
+    <div class="ord">
+      <div class="rv">
+        <h2 class="mast">Pick what you need. <em>We'll call you.</em></h2>
+        <p>Check off what your business needs. We print you a receipt, then come back with a plan and a price.</p>
+        <a class="btn" href="order.html">Build your order <span class="arrow"></span></a>
+      </div>
+      <div class="printer" id="printer" aria-label="A sample receipt">
+        <div class="slot"></div>
+        <div class="feed"><div class="rc">
+          <div class="lg">A²</div><div class="c">STUDIOS · SAN DIEGO</div><hr>
+          <div class="r"><span>SAMPLE ORDER</span><span>A2-00127</span></div>
+          <div class="r"><span>FOR</span><span>LOW TIDE COFFEE</span></div><hr>
+          <div class="r"><span>01 MARKETING PLAN</span><span>1</span></div>
+          <div class="r"><span>02 WEBSITE</span><span>1</span></div>
+          <div class="r"><span>03 PHOTO DAY</span><span>1</span></div>
+          <div class="r"><span>04 MONTHLY POSTS</span><span>1</span></div><hr>
+          <div class="r t"><span>TOTAL</span><span>QUOTED AFTER A CALL</span></div>
+          <div class="bar" aria-hidden="true"></div><div class="c">THANK YOU, NEIGHBOR</div>
+        </div></div>
+      </div>
     </div>
   </section>
 
   <footer class="ftr">
-    <h2 class="big">Your shop<br>is next.</h2>
-    <div class="row">
-      <p class="lede" style="color:rgba(255,255,255,.75)">Tell us what you sell. We'll come back with a plan for your first month.</p>
-      <a class="btn light arrow" href="order.html">Build your order</a>
-    </div>
-    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="order.html">Order</a></span></small>
+    <div class="top cap"><span>A² Studios · Issue Nº 1</span><span>San Diego</span></div>
+    <h2 class="mast">Your shop <em>is next.</em></h2>
+    <div class="row"><p>Everything your business needs to get noticed.</p><a class="btn" href="order.html">Build your order <span class="arrow"></span></a></div>
+    <div class="bot cap"><span>Ava &amp; Amy · San Diego</span><nav><a href="work.html">Work</a><a href="ideas.html">Ideas</a><a href="order.html">Order</a><a href="mailto:amoneyprod@gmail.com">Email us</a></nav></div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-
-    // ----- header: light on the dark scene, solid after it -----
-    const hdr = document.getElementById('hdr');
-    const shoot = document.getElementById('shoot');
-
-    // ----- One shoot scene -----
-    const stage = document.getElementById('stage');
-    const heroPhoto = document.getElementById('heroPhoto');
-    const items = [...document.querySelectorAll('.orbit .it')].slice(1);
-    const words = ['w0','w1','w2'].map(id => document.getElementById(id));
-    const rcpt = document.getElementById('rcpt');
-    const cue = document.getElementById('cue');
-    let small = false;
-
-    function fit() {
-      const w = innerWidth, h = innerHeight;
-      small = w < 760;
-      const k = small ? Math.min(w / 700, h / 1000) : Math.min(w / 1280, h / 900) * .92;
-      stage.style.transform = `scale(${k})`;
-      stage.style.top = small ? '40%' : '40%';
-    }
-
-    function render(p) {
-      const split = ease(cl((p - .1) / .3));
-      const orb = cl((p - .36) / .44);
-      const rec = ease(cl((p - .8) / .16));
-      heroPhoto.style.transform = `translateZ(${split * -380}px) scale(${1 - split * .3})`;
-      heroPhoto.style.opacity = (1 - split * .88).toFixed(3);
-      const spin = orb * 150 - split * 20;
-      const R = small ? 330 : 480, Z = small ? 300 : 260;
-      items.forEach((el, i) => {
-        const a = (i / items.length) * Math.PI * 2 + spin * Math.PI / 180;
-        const x = Math.sin(a) * R * split, z = Math.cos(a) * Z * split - 140 * split;
-        const y = (i % 2 ? -46 : 52) * split;
-        el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${Math.sin(a) * -26}deg) scale(${.35 + .65 * split - rec * .2})`;
-        el.style.opacity = (cl(split * 1.5) * (1 - rec * .6)).toFixed(3);
-      });
-      const o = [
-        1 - cl((p - .1) / .06),
-        cl((p - .28) / .06) * (1 - cl((p - .66) / .06)),
-        cl((p - .72) / .06)
-      ];
-      words.forEach((w, k) => { w.style.opacity = o[k]; w.style.transform = `translateY(${(1 - o[k]) * 16}px)`; });
-      rcpt.style.transform = `translateY(calc(${(1 - rec) * -100}% - ${(1 - rec) * 100}px))`;
-      rcpt.querySelector('a').tabIndex = rec > .9 ? 0 : -1;
-      cue.style.opacity = 1 - cl(p / .05);
-    }
-
-    function onScroll() {
-      const r = shoot.getBoundingClientRect();
-      const total = shoot.offsetHeight - innerHeight;
-      const p = reduce ? 1 : cl(-r.top / total);
-      render(p);
-      hdr.classList.toggle('on-dark', r.bottom > 70);
-      hdr.classList.toggle('solid', r.bottom <= 70);
-    }
-    fit(); onScroll();
-    addEventListener('resize', () => { fit(); onScroll(); });
-    addEventListener('scroll', onScroll, { passive: true });
-    window.render = render; // used for previews
-
-    // ----- videos play only on screen -----
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
-    }), { threshold: .35 });
-    document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
+    A2.fragments(document.getElementById('coverFrag'), 7);
+    A2.mosaic(document.getElementById('mosaic'), 'assets/ring/ob-skater.jpg', { oy: .5 });
+    A2.halftone(document.getElementById('htc'), 'assets/hk-product2.jpg', { oy: .22 });
+    const ht = document.getElementById('ht');
+    ht.addEventListener('click', () => ht.classList.toggle('on'));
+    // receipt prints when it scrolls into view
+    const pr = document.getElementById('printer');
+    if (A2.reduce) pr.classList.add('go');
+    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { pr.classList.add('go'); o.disconnect(); } }, { threshold: .5 }).observe(pr);
   </script>
 </body>
 </html>

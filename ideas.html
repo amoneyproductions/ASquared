@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ideas · A² Studios</title>
   <meta name="description" content="What A² Studios would make for your business: the website, the photos, the posts and the plan. Working samples for clothing, beauty, cafes and surf and skate brands." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <style>
     :root {
-      --egg: #f6f1e6; --paper: #fffdf8; --ink: #17140f; --muted: #6f685d;
-      --line: rgba(23,20,15,.12); --sage: #5f6b58; --maroon: #8a2e42;
-      --mock-serif: 'Bodoni Moda', Georgia, serif; --ui: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'Hanken Grotesk', system-ui, sans-serif; --egg: #f5f4f0;
+      --egg: #cdd3d4; --paper: #f3f0ea; --ink: #141414; --muted: #4d5152;
+      --line: rgba(20,20,20,.22); --sage: #5f6b58; --maroon: #8a2e42;
+      --mock-serif: 'Bodoni', Georgia, serif; --ui: 'Familjen', system-ui, sans-serif; --mono: 'Familjen', system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -22,7 +21,7 @@
     button { font: inherit; color: inherit; cursor: pointer; }
     img, video { display: block; max-width: 100%; }
 
-    .top { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; background: rgba(246,241,230,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top:not(.cap) { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; background: rgba(246,241,230,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     .mark { font-family: var(--display); font-size: 24px; text-decoration: none; }
     .mark span { font-family: var(--ui); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; margin-left: 8px; color: var(--muted); }
     .top nav { display: flex; gap: 22px; align-items: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
@@ -30,15 +29,15 @@
     .top nav a[aria-current] { border-bottom: 1px solid var(--ink); }
     .top .cta { background: var(--maroon); color: var(--paper); padding: 9px 16px; border-radius: 999px; }
 
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-    .intro { padding: 130px 0 10px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: end; }
-    .intro h1 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; font-size: clamp(40px, 5.8vw, 88px); line-height: .9; margin: 0; }
-    .intro h1 em { color: var(--maroon); font-style: normal; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+    .intro { padding-top: 150px; padding-bottom: 10px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: end; }
+    .intro h1 { font-family: var(--mast); font-variation-settings: 'opsz' 96; font-weight: 400; text-transform: none; letter-spacing: -.02em; font-size: clamp(60px, 9vw, 140px); line-height: .9; margin: 0; }
+    .intro h1 em { font-style: italic; }
     .intro p { color: var(--muted); max-width: 40ch; margin: 0; }
 
-    .tabs { position: sticky; top: 74px; z-index: 15; background: var(--egg); border-bottom: 1px solid var(--line); margin-top: 28px; }
+    .tabs { position: sticky; top: 64px; z-index: 15; background: var(--egg); border-bottom: 1px solid var(--line); margin-top: 28px; }
     .tabs .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
-    .tabs button { flex: none; border: 0; box-shadow: inset 0 0 0 2px var(--ink); background: transparent; border-radius: 0; padding: 10px 18px; font-size: 15px; font-weight: 600; }
+    .tabs button { flex: none; border: 0; box-shadow: inset 0 0 0 1px var(--ink); background: transparent; border-radius: 0; padding: 11px 18px 10px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
     .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
     .tabs button span { font-family: var(--mono); font-size: 11px; opacity: .6; margin-right: 6px; }
 
@@ -47,17 +46,17 @@
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
     .split { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
-    .eyebrow { font-size: 15px; font-weight: 700; color: var(--sage); margin: 0 0 14px; }
-    .panel h2 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; font-size: clamp(32px, 4vw, 56px); line-height: .92; margin: 0 0 18px; }
-    .panel h2 em { color: var(--maroon); font-style: normal; }
+    .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--ink); margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    .panel h2 { font-family: var(--mast); font-variation-settings: 'opsz' 96; font-weight: 400; text-transform: none; letter-spacing: -.02em; font-size: clamp(40px, 4.6vw, 68px); line-height: .92; margin: 0 0 18px; }
+    .panel h2 em { font-style: italic; }
     .lede { color: var(--muted); max-width: 42ch; margin: 0 0 24px; }
     .gets { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--ink); }
     .gets li { display: grid; grid-template-columns: 34px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .gets li span { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; }
     .btns { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-block; text-decoration: none; border-radius: 0; padding: 15px 22px; font-size: 16px; font-weight: 700; border: 0; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); background: transparent; }
-    .btn.dark { background: var(--ink); color: #fff; }
-    .flag { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--maroon); padding: 3px 10px; margin-bottom: 16px; }
+    .panel .btn:not(.dark), .closer .btn:not(.dark) { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .panel .btn:not(.dark):hover, .closer .btn:not(.dark):hover { background: var(--ink); color: var(--paper); }
+    .flag { display: inline-block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: #fff; background: var(--maroon); padding: 3px 10px; margin-bottom: 16px; }
     .fine { font-size: 12px; color: var(--muted); margin-top: 16px; max-width: 44ch; }
 
     /* Browser frame */
@@ -142,8 +141,8 @@
 
     /* Deliverables row */
     .gives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
-    .give { background: #fff; border: 0; border-radius: 0; padding: 20px; }
-    .give .label { font-size: 14px; font-weight: 700; color: var(--sage); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .give { background: var(--paper); border: 0; border-radius: 0; padding: 20px; }
+    .give .label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--ink); margin-bottom: 12px; display: flex; justify-content: space-between; }
     .give .label i { font-style: normal; font-family: var(--mono); color: var(--muted); letter-spacing: 0; }
     .phone { width: 190px; margin: 0 auto; border-radius: 26px; border: 7px solid var(--ink); overflow: hidden; background: #fff; }
     .phone .ph-top { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 11px; font-weight: 600; }
@@ -161,12 +160,11 @@
     .mail .subj:last-child { border-bottom: 0; }
 
     .closer { border-top: 1px solid var(--line); margin-top: 30px; padding: 60px 0 100px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; }
-    .closer h2 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; font-size: clamp(34px, 4.6vw, 64px); line-height: .92; margin: 0; }
-    .closer h2 em { color: var(--maroon); font-style: normal; }
+    .closer h2 { font-family: var(--mast); font-variation-settings: 'opsz' 96; font-weight: 400; text-transform: none; letter-spacing: -.02em; font-size: clamp(44px, 5.4vw, 80px); line-height: .92; margin: 0; }
+    .closer h2 em { font-style: italic; }
     .closer p { color: var(--muted); margin: 0 0 18px; }
 
     @media (max-width: 900px) {
-      .wrap { padding: 0 16px; }
       .top { padding: 14px 16px; }
       .top nav a:not(.cta):not([aria-current]) { display: none; }
       .tabs { top: 61px; }
@@ -186,12 +184,12 @@
 </head>
 <body>
 
-  <header class="hdr solid" id="hdr">
-    <a class="logo" href="index.html">A²</a>
+  <header class="hdr" id="hdr" data-always="1">
+    <a class="logo" href="index.html">A² <em>Studios</em></a>
     <nav>
       <a href="work.html">Work</a>
       <a href="ideas.html" aria-current="page">Ideas</a>
-      <a class="btn" href="order.html">Build your order</a>
+      <a class="btn" href="order.html"><span class="hide-sm">Build your&nbsp;</span>Order</a>
     </nav>
   </header>
 
@@ -464,14 +462,13 @@
   </main>
 
   <footer class="ftr">
-    <h2 class="big">Your shop<br>is next.</h2>
-    <div class="row">
-      <p class="lede" style="color:rgba(255,255,255,.75)">Tell us what you sell. We'll come back with a plan for your first month.</p>
-      <a class="btn light arrow" href="order.html">Build your order</a>
-    </div>
-    <small><span>A² Studios · Ava and Amy · San Diego</span><span><a href="work.html">Work</a> · <a href="ideas.html">Ideas</a> · <a href="order.html">Order</a></span></small>
+    <div class="top cap"><span>A² Studios · Issue Nº 1</span><span>San Diego</span></div>
+    <h2 class="mast">Your shop <em>is next.</em></h2>
+    <div class="row"><p>Everything your business needs to get noticed.</p><a class="btn" href="order.html">Build your order <span class="arrow"></span></a></div>
+    <div class="bot cap"><span>Ava &amp; Amy · San Diego</span><nav><a href="index.html">Home</a><a href="work.html">Work</a><a href="order.html">Order</a><a href="mailto:amoneyprod@gmail.com">Email us</a></nav></div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
